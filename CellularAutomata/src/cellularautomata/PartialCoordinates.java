@@ -20,6 +20,7 @@ import java.util.Arrays;
 
 /**
  * A way to pass immutable partial coordinates to methods.
+ * 
  * @author Jaume
  *
  */
@@ -75,6 +76,22 @@ public class PartialCoordinates {
 			return false;
 		}
 		return Arrays.equals(coordinates, ((PartialCoordinates)other).coordinates);
+	}
+	
+	@Override
+	public int hashCode() {
+		//ignore int overflow
+		final int range = Integer.MAX_VALUE * 2 + 2;
+		final int margin = -Integer.MIN_VALUE;
+		int result = 0;
+		int mult = 1;
+		for (int i = 0; i != coordinates.length; i++) {
+			Integer coord = coordinates[i];
+			if (coord == null) coord = 0;
+			result += mult*(margin + coord);
+			mult *= range;
+		}
+		return result;
 	}
 	
 }
