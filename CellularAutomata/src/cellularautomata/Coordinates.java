@@ -20,6 +20,7 @@ import java.util.Arrays;
 
 /**
  * A way to pass immutable coordinates to methods.
+ * 
  * @author Jaume
  *
  */
@@ -75,6 +76,20 @@ public class Coordinates {
 			return false;
 		}
 		return Arrays.equals(coordinates, ((Coordinates)other).coordinates);
+	}
+	
+	@Override
+	public int hashCode() {
+		//ignore int overflow
+		final int range = Integer.MAX_VALUE * 2 + 2;
+		final int margin = -Integer.MIN_VALUE;
+		int result = 0;
+		int mult = 1;
+		for (int i = 0; i != coordinates.length; i++) {
+			result += mult*(margin + coordinates[i]);
+			mult *= range;
+		}
+		return result;
 	}
 	
 }
