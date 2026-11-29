@@ -178,5 +178,10 @@ public class BigInt extends Number implements FieldElement<BigInt>, Comparable<B
 		}
 		return value.equals(((BigInt)x).value);
 	}
+	
+	@Override
+	public int hashCode() {
+		return value.hashCode();
+	}
 
 }
