@@ -87,7 +87,7 @@ public class HueMapper implements ColorMapper {
 
 	@Override
 	public String getColormapName() {
-		return "Hue colormap";
+		return "Hue_colormap";
 	}
 
 }

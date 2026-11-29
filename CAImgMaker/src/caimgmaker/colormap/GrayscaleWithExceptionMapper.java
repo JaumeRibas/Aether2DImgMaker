@@ -89,7 +89,7 @@ public class GrayscaleWithExceptionMapper implements ColorMapper {
 
 	@Override
 	public String getColormapName() {
-		return "Grayscale with exception (" + exceptionValue + "->" + exceptionColor + ")";
+		return "Grayscale_with_exception_(" + exceptionValue + "->" + exceptionColor + ")";
 	}
 
 }

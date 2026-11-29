@@ -94,7 +94,7 @@ public class HueWithExceptionMapper implements ColorMapper {
 
 	@Override
 	public String getColormapName() {
-		return "Hue colormap with exception (" + exceptionValue + "->" + exceptionColor + ")";
+		return "Hue_colormap_with_exception_(" + exceptionValue + "->" + exceptionColor + ")";
 	}
 
 }
