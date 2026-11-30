@@ -29,10 +29,9 @@ public interface MultidimensionalBooleanArray extends MultidimensionalArray {
 	void forEach(Consumer<? super Boolean> consumer);
 	
 	/**
-	 * <p>Gets the value at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Gets the value at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @return
@@ -40,10 +39,9 @@ public interface MultidimensionalBooleanArray extends MultidimensionalArray {
 	boolean get(Coordinates indexes);
 
 	/**
-	 * <p>Sets the value at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Sets the value at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @param value

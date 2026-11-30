@@ -20,7 +20,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model1d.IsotropicLongArrayModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicLongArrayModelAsymmetricSection1D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton in 1D with a single source initial configuration.
@@ -28,7 +28,7 @@ import cellularautomata.model1d.IsotropicLongArrayModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class LongSunflowerWithBackground1D extends IsotropicLongArrayModelAsymmetricSection1D {
+public class LongSunflowerWithBackground1D extends CenteredIsotropicLongArrayModelAsymmetricSection1D {
 	
 	private final long initialValue;
 	private final long backgroundValue;
@@ -169,7 +169,7 @@ public class LongSunflowerWithBackground1D extends IsotropicLongArrayModelAsymme
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.length - 1;
 	}
 	
@@ -197,7 +197,7 @@ public class LongSunflowerWithBackground1D extends IsotropicLongArrayModelAsymme
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/1D/" + initialValue + "/" + backgroundValue;
 	}
 

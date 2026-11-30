@@ -24,7 +24,7 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model1d.IsotropicNumericArrayModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicNumericArrayModelAsymmetricSection1D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 1D with a single source initial configuration of infinity
@@ -32,7 +32,7 @@ import cellularautomata.model1d.IsotropicNumericArrayModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class BfAetherInfinity1D extends IsotropicNumericArrayModelAsymmetricSection1D<BigFraction> {
+public class BfAetherInfinity1D extends CenteredIsotropicNumericArrayModelAsymmetricSection1D<BigFraction> {
 
 	private final boolean isPositive;
 	private long step;
@@ -79,10 +79,9 @@ public class BfAetherInfinity1D extends IsotropicNumericArrayModelAsymmetricSect
 	public Boolean nextStep() {
 		BigFraction[] newGrid = new BigFraction[maxX + 3];
 		Arrays.fill(newGrid, BigFraction.ZERO);
-		BigFraction currentValue, greaterXNeighborValue, smallerXNeighborValue;
 		//x = 0
-		currentValue = grid[0];
-		greaterXNeighborValue = grid[1];
+		BigFraction currentValue = grid[0];
+		BigFraction greaterXNeighborValue = grid[1];
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigFraction toShare = currentValue.subtract(greaterXNeighborValue);
 			BigFraction share = toShare.divide(3);
@@ -93,7 +92,7 @@ public class BfAetherInfinity1D extends IsotropicNumericArrayModelAsymmetricSect
 		}
 		//x = 1
 		//reuse values obtained previously
-		smallerXNeighborValue = currentValue;
+		BigFraction smallerXNeighborValue = currentValue;
 		currentValue = greaterXNeighborValue;
 		greaterXNeighborValue = grid[2];
 		if (smallerXNeighborValue.compareTo(currentValue) < 0) {
@@ -222,7 +221,7 @@ public class BfAetherInfinity1D extends IsotropicNumericArrayModelAsymmetricSect
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 
@@ -237,7 +236,7 @@ public class BfAetherInfinity1D extends IsotropicNumericArrayModelAsymmetricSect
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/1D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

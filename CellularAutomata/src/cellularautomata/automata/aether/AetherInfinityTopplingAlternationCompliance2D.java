@@ -24,9 +24,9 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareBooleanArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanArrayModelAsymmetricSection;
 
-public class AetherInfinityTopplingAlternationCompliance2D extends IsotropicSquareBooleanArrayModelAsymmetricSection {
+public class AetherInfinityTopplingAlternationCompliance2D extends CenteredIsotropicSquareBooleanArrayModelAsymmetricSection {
 
 	/** A 2D array representing the grid */
 	private BigFraction[][] sourceGrid;
@@ -88,7 +88,6 @@ public class AetherInfinityTopplingAlternationCompliance2D extends IsotropicSqua
 		BigFraction[][] newSourceGrid = new BigFraction[newSide][];
 		grid = null;
 		grid = Utils.buildAnisotropic2DBooleanArray(newSide);
-		BigFraction currentValue, greaterXNeighborValue;
 		BigFraction[] smallerXSlice = null, currentXSlice = sourceGrid[0], greaterXSlice = sourceGrid[1];
 		BigFraction[] newSmallerXSlice = null, newCurrentXSlice = new BigFraction[1], newGreaterXSlice = new BigFraction[2];// build new grid progressively to save memory
 		boolean[] newCurrentXSliceCompliance = grid[0];
@@ -98,8 +97,8 @@ public class AetherInfinityTopplingAlternationCompliance2D extends IsotropicSqua
 		newSourceGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
 		boolean itsCurrentPositionsTurnToTopple = itsEvenPositionsTurnToTopple;
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		BigFraction currentValue = currentXSlice[0];
+		BigFraction greaterXNeighborValue = greaterXSlice[0];
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigFraction toShare = currentValue.subtract(greaterXNeighborValue);
 			BigFraction share = toShare.divide(5);
@@ -1085,7 +1084,7 @@ public class AetherInfinityTopplingAlternationCompliance2D extends IsotropicSqua
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1100,7 +1099,7 @@ public class AetherInfinityTopplingAlternationCompliance2D extends IsotropicSqua
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/2D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

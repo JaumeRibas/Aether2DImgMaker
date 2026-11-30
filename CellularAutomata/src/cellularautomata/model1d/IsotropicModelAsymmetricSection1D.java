@@ -16,12 +16,13 @@
  */
 package cellularautomata.model1d;
 
+import cellularautomata.Coordinates;
 import cellularautomata.PartialCoordinates;
 import cellularautomata.model.IsotropicHypercubicModelAsymmetricSection;
 
 /**
- * An asymmetric section of an isotropic region of a 1D grid with center at the origin of coordinates.
- * The asymmetric section is the one where x >= 0.
+ * An asymmetric section of an isotropic region of a 1D grid with a center position.
+ * The asymmetric section is the one where x >= center.
  *  
  * @author Jaume
  *
@@ -29,34 +30,31 @@ import cellularautomata.model.IsotropicHypercubicModelAsymmetricSection;
 public interface IsotropicModelAsymmetricSection1D extends Model1D, IsotropicHypercubicModelAsymmetricSection {
 	
 	@Override
-	default Model1D wholeGrid() {
+	default Model1D wholeIsotropicModel() {
 		return new IsotropicModel1D<IsotropicModelAsymmetricSection1D>(this);
 	}
 
 	@Override
-	default int getMinX() { return 0; }
-
-	@Override
-	default int getMaxX() { return getSize(); }
+	default int getMaxX() { return getMinX() + getSize() - 1; }
 	
 	@Override
 	default int getMaxCoordinate(int axis) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis);
+		return getMaxX();
 	}
 
 	@Override
 	default int getMaxCoordinate(int axis, PartialCoordinates coordinates) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis, coordinates);
-	}
-	
-	@Override
-	default int getMinCoordinate(int axis) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMinCoordinate(axis);
+		return getMaxX();
 	}
 
 	@Override
 	default int getMinCoordinate(int axis, PartialCoordinates coordinates) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMinCoordinate(axis, coordinates);
+		return getMinX();
+	}
+	
+	@Override
+	default Coordinates getMinCoordinates() {
+		return new Coordinates(new int[] {getMinX()});
 	}
 
 

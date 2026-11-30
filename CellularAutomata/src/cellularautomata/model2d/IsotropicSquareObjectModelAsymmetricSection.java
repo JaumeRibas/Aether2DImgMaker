@@ -21,7 +21,7 @@ import cellularautomata.model.IsotropicHypercubicObjectModelAsymmetricSection;
 public interface IsotropicSquareObjectModelAsymmetricSection<Object_Type> extends ObjectModel2D<Object_Type>, IsotropicSquareModelAsymmetricSection, IsotropicHypercubicObjectModelAsymmetricSection<Object_Type> {
 
 	@Override
-	default ObjectModel2D<Object_Type> wholeGrid() {
+	default ObjectModel2D<Object_Type> wholeIsotropicModel() {
 		return new IsotropicSquareObjectModel<IsotropicSquareObjectModelAsymmetricSection<Object_Type>, Object_Type>(this);
 	}
 }

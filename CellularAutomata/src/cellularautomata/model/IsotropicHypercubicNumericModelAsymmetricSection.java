@@ -21,7 +21,7 @@ import org.apache.commons.math3.FieldElement;
 public interface IsotropicHypercubicNumericModelAsymmetricSection<Number_Type extends FieldElement<Number_Type> & Comparable<Number_Type>> extends IsotropicHypercubicObjectModelAsymmetricSection<Number_Type>, NumericModel<Number_Type> {
 	
 	@Override
-	default NumericModel<Number_Type> wholeGrid() {
+	default NumericModel<Number_Type> wholeIsotropicModel() {
 		return new IsotropicHypercubicNumericModel<Number_Type>(this);
 	}
 	

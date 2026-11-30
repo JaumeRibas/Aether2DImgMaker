@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model1d.IsotropicBooleanArrayModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicBooleanArrayModelAsymmetricSection1D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 1D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model1d.IsotropicBooleanArrayModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class LongAetherTopplingAlternationCompliance1D extends IsotropicBooleanArrayModelAsymmetricSection1D {
+public class LongAetherTopplingAlternationCompliance1D extends CenteredIsotropicBooleanArrayModelAsymmetricSection1D {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -9223372036854775807L;
@@ -105,11 +105,10 @@ public class LongAetherTopplingAlternationCompliance1D extends IsotropicBooleanA
 		grid = null;
 		grid = new boolean[newSide];
 		boolean changed = false;
-		long currentValue, greaterXNeighborValue, smallerXNeighborValue;
 		//x = 0
 		boolean itsCurrentPositionsTurnToTopple = itsEvenPositionsTurnToTopple;
-		currentValue = sourceGrid[0];
-		greaterXNeighborValue = sourceGrid[1];
+		long currentValue = sourceGrid[0];
+		long greaterXNeighborValue = sourceGrid[1];
 		boolean toppled = false;
 		if (greaterXNeighborValue < currentValue) {
 			long toShare = currentValue - greaterXNeighborValue;
@@ -129,7 +128,7 @@ public class LongAetherTopplingAlternationCompliance1D extends IsotropicBooleanA
 		//x = 1
 		itsCurrentPositionsTurnToTopple = !itsCurrentPositionsTurnToTopple;
 		//reuse values obtained previously
-		smallerXNeighborValue = currentValue;
+		long smallerXNeighborValue = currentValue;
 		currentValue = greaterXNeighborValue;
 		greaterXNeighborValue = sourceGrid[2];
 		toppled = false;
@@ -329,7 +328,7 @@ public class LongAetherTopplingAlternationCompliance1D extends IsotropicBooleanA
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -353,7 +352,7 @@ public class LongAetherTopplingAlternationCompliance1D extends IsotropicBooleanA
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/1D/" + initialValue + "/toppling_alternation_compliance";
 	}
 

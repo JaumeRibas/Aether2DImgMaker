@@ -21,8 +21,8 @@ import cellularautomata.numbers.BigInt;
 public class AetherUtils {
 	
 	/**
-	 * <p>Gives the maximum value difference between neighbors throughout the evolution of an Aether model with single source initial configuration.</p>
-	 * <p>If the source value is larger or equal to zero, the maximum value difference between neighbors is equal to the source value</p>
+	 * <p>Gives the maximum value difference between neighbors throughout the evolution of an Aether model with single source initial configuration.
+	 * If the source value is larger or equal to zero, the maximum value difference between neighbors is equal to the source value</p>
 	 * 
 	 * @param gridDimension the dimension of the grid
 	 * @param sourceValue the value of the single source initial configuration

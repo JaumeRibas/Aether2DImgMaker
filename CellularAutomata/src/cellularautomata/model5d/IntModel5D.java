@@ -27,8 +27,7 @@ import cellularautomata.numbers.BigInt;
 public interface IntModel5D extends Model5D, IntModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param v the position on the v-axis 
 	 * @param w the position on the w-axis 
@@ -47,20 +46,20 @@ public interface IntModel5D extends Model5D, IntModel {
 
 	@Override
 	default int[] getMinAndMax() throws Exception {
-		int maxV = getMaxV(), minV = getMinV(), maxW, minW, maxX, minX, maxY, minY, maxZ, minZ;
 		int minValue = Integer.MAX_VALUE, maxValue = Integer.MIN_VALUE;
+		int maxV = getMaxV(), minV = getMinV();
 		for (int v = minV; v <= maxV; v++) {
-			minW = getMinWAtV(v);
-			maxW = getMaxWAtV(v);
+			int minW = getMinWAtV(v);
+			int maxW = getMaxWAtV(v);
 			for (int w = minW; w <= maxW; w++) {
-				minX = getMinXAtVW(v, w);
-				maxX = getMaxXAtVW(v, w);
+				int minX = getMinXAtVW(v, w);
+				int maxX = getMaxXAtVW(v, w);
 				for (int x = minX; x <= maxX; x++) {
-					minY = getMinYAtVWX(v, w, x);
-					maxY = getMaxYAtVWX(v, w, x);
+					int minY = getMinYAtVWX(v, w, x);
+					int maxY = getMaxYAtVWX(v, w, x);
 					for (int y = minY; y <= maxY; y++) {
-						minZ = getMinZ(v, w, x, y);
-						maxZ = getMaxZ(v, w, x, y);
+						int minZ = getMinZ(v, w, x, y);
+						int maxZ = getMaxZ(v, w, x, y);
 						for (int z = minZ; z <= maxZ; z++) {
 							int value = getFromPosition(v, w, x, y, z);
 							if (value > maxValue)
@@ -77,22 +76,22 @@ public interface IntModel5D extends Model5D, IntModel {
 	
 	@Override
 	default int[] getEvenOddPositionsMinAndMax(boolean isEven) throws Exception {
-		boolean anyPositionMatches = false;		
-		int maxV = getMaxV(), minV = getMinV(), maxW, minW, maxX, minX, maxY, minY, maxZ, minZ;
+		boolean anyPositionMatches = false;
 		int minValue = Integer.MAX_VALUE, maxValue = Integer.MIN_VALUE;
+		int maxV = getMaxV(), minV = getMinV();
 		for (int v = minV; v <= maxV; v++) {
-			minW = getMinWAtV(v);
-			maxW = getMaxWAtV(v);
+			int minW = getMinWAtV(v);
+			int maxW = getMaxWAtV(v);
 			for (int w = minW; w <= maxW; w++) {
-				minX = getMinXAtVW(v, w);
-				maxX = getMaxXAtVW(v, w);
+				int minX = getMinXAtVW(v, w);
+				int maxX = getMaxXAtVW(v, w);
 				for (int x = minX; x <= maxX; x++) {
-					minY = getMinYAtVWX(v, w, x);
-					maxY = getMaxYAtVWX(v, w, x);
+					int minY = getMinYAtVWX(v, w, x);
+					int maxY = getMaxYAtVWX(v, w, x);
 					for (int y = minY; y <= maxY; y++) {
-						minZ = getMinZ(v, w, x, y);
-						maxZ = getMaxZ(v, w, x, y);
-						boolean isPositionEven = (minZ+v+w+x+y)%2 == 0;
+						int minZ = getMinZ(v, w, x, y);
+						int maxZ = getMaxZ(v, w, x, y);
+						boolean isPositionEven = (minZ+v+w+x+y)%2 == 0;//it's ok if it overflows
 						if (isPositionEven != isEven) {
 							minZ++;
 						}
@@ -114,19 +113,19 @@ public interface IntModel5D extends Model5D, IntModel {
 	@Override
 	default BigInt getTotal() throws Exception {
 		BigInt total = BigInt.ZERO;
-		int maxV = getMaxV(), minV = getMinV(), maxW, minW, maxX, minX, maxY, minY, maxZ, minZ;
+		int maxV = getMaxV(), minV = getMinV();
 		for (int v = minV; v <= maxV; v++) {
-			minW = getMinWAtV(v);
-			maxW = getMaxWAtV(v);
+			int minW = getMinWAtV(v);
+			int maxW = getMaxWAtV(v);
 			for (int w = minW; w <= maxW; w++) {
-				minX = getMinXAtVW(v, w);
-				maxX = getMaxXAtVW(v, w);
+				int minX = getMinXAtVW(v, w);
+				int maxX = getMaxXAtVW(v, w);
 				for (int x = minX; x <= maxX; x++) {
-					minY = getMinYAtVWX(v, w, x);
-					maxY = getMaxYAtVWX(v, w, x);
+					int minY = getMinYAtVWX(v, w, x);
+					int maxY = getMaxYAtVWX(v, w, x);
 					for (int y = minY; y <= maxY; y++) {
-						minZ = getMinZ(v, w, x, y);
-						maxZ = getMaxZ(v, w, x, y);
+						int minZ = getMinZ(v, w, x, y);
+						int maxZ = getMaxZ(v, w, x, y);
 						for (int z = minZ; z <= maxZ; z++) {
 							total = total.add(BigInt.valueOf(getFromPosition(v, w, x, y, z)));
 						}

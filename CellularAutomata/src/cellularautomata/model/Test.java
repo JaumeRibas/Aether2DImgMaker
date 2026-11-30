@@ -60,7 +60,7 @@ final class Test {
 			
 			@Override
 			public void accept(Coordinates coordinates) {
-				if (!Utils.isEvenPosition(coordinates.getCopyAsArray())) {
+				if (!Utils.isEvenPosition(coordinates)) {
 					System.out.println("Wroong!");
 				}
 				System.out.println(coordinates);
@@ -81,7 +81,7 @@ final class Test {
 			
 			@Override
 			public void accept(Coordinates coordinates) {
-				if (Utils.isEvenPosition(coordinates.getCopyAsArray())) {
+				if (Utils.isEvenPosition(coordinates)) {
 					System.out.println("Wroong!");
 				}
 				System.out.println(coordinates);

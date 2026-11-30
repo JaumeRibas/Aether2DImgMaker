@@ -35,23 +35,15 @@ public class IsotropicSquareModel<AsymmetricSection_Type extends IsotropicSquare
 	}
 
 	@Override
-	public int getMinX() {
-		return -asymmetricSection.getSize();
-	}
+	public int getMinX() { return asymmetricSection.getMinX() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxX() {
-		return asymmetricSection.getSize();
-	}
+	public int getMaxX() { return asymmetricSection.getMaxX(); }
 
 	@Override
-	public int getMinY() {
-		return -asymmetricSection.getSize();
-	}
+	public int getMinY() { return asymmetricSection.getMinY() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxY() {
-		return asymmetricSection.getSize();
-	}
+	public int getMaxY() { return asymmetricSection.getMaxY(); }
 
 }

@@ -30,10 +30,9 @@ public interface MultidimensionalIntArray extends MultidimensionalArray {
 	void forEach(IntConsumer consumer);
 	
 	/**
-	 * <p>Gets the value at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Gets the value at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @return
@@ -41,10 +40,9 @@ public interface MultidimensionalIntArray extends MultidimensionalArray {
 	int get(Coordinates indexes);
 
 	/**
-	 * <p>Adds a value to the position at the given indexes and returns the resulting value.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Adds a value to the position at the given indexes and returns the resulting value. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @param value
@@ -53,10 +51,9 @@ public interface MultidimensionalIntArray extends MultidimensionalArray {
 	int addAndGet(Coordinates indexes, int value);
 
 	/**
-	 * <p>Sets the value at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Sets the value at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @param value

@@ -23,10 +23,10 @@ import java.util.Arrays;
 import cellularautomata.Constants;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareBooleanArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanArrayModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
-public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquareBooleanArrayModelAsymmetricSection {
+public class BigIntAetherTopplingAlternationCompliance2D extends CenteredIsotropicSquareBooleanArrayModelAsymmetricSection {
 	
 	private static final BigInt two = BigInt.valueOf(2);
 	private static final BigInt three = BigInt.valueOf(3);
@@ -44,7 +44,7 @@ public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquare
 	private Boolean changed = null;
 	
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 	
@@ -115,7 +115,6 @@ public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquare
 		grid = null;
 		grid = Utils.buildAnisotropic2DBooleanArray(newSide);
 		boolean changed = false;
-		BigInt currentValue, greaterXNeighborValue;
 		BigInt[] smallerXSlice = null, currentXSlice = sourceGrid[0], greaterXSlice = sourceGrid[1];
 		BigInt[] newSmallerXSlice = null, newCurrentXSlice = new BigInt[1], newGreaterXSlice = new BigInt[2];// build new grid progressively to save memory
 		Arrays.fill(newCurrentXSlice, BigInt.ZERO);
@@ -125,8 +124,8 @@ public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquare
 		newSourceGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
 		boolean itsCurrentPositionsTurnToTopple = itsEvenPositionsTurnToTopple;
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		BigInt currentValue = currentXSlice[0];
+		BigInt greaterXNeighborValue = greaterXSlice[0];
 		boolean toppled = false;
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigInt toShare = currentValue.subtract(greaterXNeighborValue);
@@ -1370,7 +1369,7 @@ public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquare
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1394,7 +1393,7 @@ public class BigIntAetherTopplingAlternationCompliance2D extends IsotropicSquare
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + folderName + "/toppling_alternation_compliance";
 	}
 	

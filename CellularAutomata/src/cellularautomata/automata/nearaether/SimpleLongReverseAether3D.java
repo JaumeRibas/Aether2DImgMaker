@@ -23,7 +23,7 @@ import java.util.List;
 
 import cellularautomata.Direction;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model3d.IsotropicCubicLongModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicLongModelAsymmetricSection;
 
 /**
  * Implementation of a CA that behaves the same way as the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton, but with opposite values.
@@ -31,7 +31,7 @@ import cellularautomata.model3d.IsotropicCubicLongModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class SimpleLongReverseAether3D implements IsotropicCubicLongModelAsymmetricSection {	
+public class SimpleLongReverseAether3D implements CenteredIsotropicCubicLongModelAsymmetricSection {	
 	
 	public static final long MAX_INITIAL_VALUE = 3689348814741910323L;
 	public static final long MIN_INITIAL_VALUE = Long.MIN_VALUE;
@@ -233,7 +233,7 @@ public class SimpleLongReverseAether3D implements IsotropicCubicLongModelAsymmet
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -269,7 +269,7 @@ public class SimpleLongReverseAether3D implements IsotropicCubicLongModelAsymmet
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/3D/" + initialValue;
 	}
 }

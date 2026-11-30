@@ -24,9 +24,9 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model1d.IsotropicBooleanArrayModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicBooleanArrayModelAsymmetricSection1D;
 
-public class AetherInfinityTopplingAlternationCompliance1D extends IsotropicBooleanArrayModelAsymmetricSection1D {
+public class AetherInfinityTopplingAlternationCompliance1D extends CenteredIsotropicBooleanArrayModelAsymmetricSection1D {
 
 	/** A 1D array representing the grid */
 	private BigFraction[] sourceGrid;
@@ -90,11 +90,10 @@ public class AetherInfinityTopplingAlternationCompliance1D extends IsotropicBool
 		grid = null;
 		grid = new boolean[newSize];
 		Arrays.fill(newSourceGrid, BigFraction.ZERO);
-		BigFraction currentValue, greaterXNeighborValue, smallerXNeighborValue;
 		//x = 0
 		boolean itsCurrentPositionsTurnToTopple = itsEvenPositionsTurnToTopple;
-		currentValue = sourceGrid[0];
-		greaterXNeighborValue = sourceGrid[1];
+		BigFraction currentValue = sourceGrid[0];
+		BigFraction greaterXNeighborValue = sourceGrid[1];
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigFraction toShare = currentValue.subtract(greaterXNeighborValue);
 			BigFraction share = toShare.divide(3);
@@ -108,7 +107,7 @@ public class AetherInfinityTopplingAlternationCompliance1D extends IsotropicBool
 		//x = 1
 		itsCurrentPositionsTurnToTopple = !itsCurrentPositionsTurnToTopple;
 		//reuse values obtained previously
-		smallerXNeighborValue = currentValue;
+		BigFraction smallerXNeighborValue = currentValue;
 		currentValue = greaterXNeighborValue;
 		greaterXNeighborValue = sourceGrid[2];
 		boolean toppled = false;
@@ -248,7 +247,7 @@ public class AetherInfinityTopplingAlternationCompliance1D extends IsotropicBool
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 
@@ -263,7 +262,7 @@ public class AetherInfinityTopplingAlternationCompliance1D extends IsotropicBool
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/1D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

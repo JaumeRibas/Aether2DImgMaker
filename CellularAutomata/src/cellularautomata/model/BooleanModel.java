@@ -24,9 +24,9 @@ import cellularautomata.PartialCoordinates;
 public interface BooleanModel extends Model, Iterable<Boolean> {
 	
 	/**
-	 * <p>Returns the value at the given coordinates.</p>
-	 * <p>It is not defined to call this method with coordinates of a dimension different form the grid's dimension. This is obtained by calling the {@link #getGridDimension()} method.
-	 * <p>It is also not defined to call this method passing coordinates outside the bounds of the region. 
+	 * <p>Returns the value at the given coordinates.
+	 * It is not defined to call this method with coordinates of a dimension different form the grid's dimension. This is obtained by calling the {@link #getGridDimension()} method.
+	 * It is also not defined to call this method passing coordinates outside the bounds of the region. 
 	 * To get these bounds use the {@link #getMaxCoordinate(int)}, {@link #getMaxCoordinate(int, PartialCoordinates)}, 
 	 * {@link #getMinCoordinate(int)} and {@link #getMinCoordinate(int, PartialCoordinates)} methods.</p>
 	 * 

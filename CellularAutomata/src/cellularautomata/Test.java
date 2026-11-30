@@ -36,13 +36,15 @@ import cellularautomata.automata.aether.LongAether4D;
 import cellularautomata.automata.aether.SimpleLongAether2D;
 import cellularautomata.automata.aether.SimpleLongAether5D;
 import cellularautomata.automata.sunflower.LongSunflowerWithBackground2D;
-import cellularautomata.automata.sunflower.SimpleLongSunflower2D;
+import cellularautomata.automata.sunflower.SimpleLongSunflowerWithBackgroud2D;
 import cellularautomata.automata.aether.IntAether4D;
 import cellularautomata.model.Model;
 import cellularautomata.model.IntModel;
 import cellularautomata.model.LongModel;
 import cellularautomata.model.NumericModel;
 import cellularautomata.model.ObjectModel;
+import cellularautomata.model.AnisotropicGridSection;
+import cellularautomata.model.CenteredAnisotropicGridSection;
 import cellularautomata.model.BooleanModel;
 import cellularautomata.model.HypercubicPyramidGrid;
 import cellularautomata.model1d.BooleanModel1D;
@@ -2254,7 +2256,7 @@ final class Test {
 	
 	static void testDiagonals(int dimension) throws Exception {
 		if (dimension > 1) {
-			int offset = 5;
+			final int offset = 5;
 			Model[] pyramids = new Model[dimension];
 			Coordinates originCoords = new Coordinates(new int[dimension]);
 			for (int i = 0; i < dimension; i++) {
@@ -2281,6 +2283,55 @@ final class Test {
 					}
 				}
 			}
+		}
+	}
+	
+	static void testCenteredIsotropicHypercubicModelAsymmetricSection() throws Exception {
+		for (int dimension = 1; dimension < 5; dimension++) {
+			System.out.println("Dimension: " + dimension);
+			for (int side = 1; side < 20; side += 2) {
+				System.out.println("Size: " + side);
+				testBoundsConsistency(new CenteredAnisotropicGridSection(dimension, side));
+			}
+		}
+	}
+	
+	static void testIsotropicHypercubicModelAsymmetricSection() throws Exception {
+		final int offset = 5;
+		for (int dimension = 1; dimension < 5; dimension++) {
+			System.out.println("Dimension: " + dimension);
+			int[] centerCoordsArray = new int[dimension];
+			int axis = dimension - 1;
+			boolean isBeginningOfLoop = true;
+			do {
+				if (axis == 0) {
+					for (int currentCoordinate = -offset; currentCoordinate <= offset; currentCoordinate++) {
+						centerCoordsArray[0] = currentCoordinate;
+						Coordinates centerCoords = new Coordinates(centerCoordsArray);
+						System.out.println("Center at " + centerCoords);
+						for (int side = 1; side < 20; side += 2) {
+							System.out.println("Side: " + side);
+							AnisotropicGridSection section = new AnisotropicGridSection(centerCoords, side);
+							testBoundsConsistency(section);
+						}
+					}
+					isBeginningOfLoop = false;
+					axis++;
+				} else if (isBeginningOfLoop) {
+					centerCoordsArray[axis] = -offset;
+					axis--;
+				} else {
+					int currentCoordinate = centerCoordsArray[axis];
+					if (currentCoordinate < offset) {
+						isBeginningOfLoop = true;
+						currentCoordinate++;
+						centerCoordsArray[axis] = currentCoordinate;
+						axis--;
+					} else {
+						axis++;
+					}
+				}
+			} while (axis < dimension);
 		}
 	}
 	
@@ -2830,14 +2881,14 @@ final class Test {
 		}
 	}
 	
-	static void testWholeGridDecorator() {
+	static void testWholeIsotropicModelDecorator() {
 		IntAether4D ae = new IntAether4D(-10000);
-		IntModel4D wg = ae.wholeGrid();
+		IntModel4D wm = ae.wholeIsotropicModel();
 		try {
 			Boolean changed;
 			do {
 				System.out.println("Comparing step " + ae.getStep());
-				wg.forEachPosition(new Consumer<Coordinates>() {
+				wm.forEachPosition(new Consumer<Coordinates>() {
 
 					@Override
 					public void accept(Coordinates coords) {
@@ -2845,7 +2896,7 @@ final class Test {
 						Utils.abs(coordsArray);
 						Utils.sortDescending(coordsArray);
 						try {
-							if (ae.getFromPosition(new Coordinates(coordsArray)) != wg.getFromPosition(coords)) {
+							if (ae.getFromPosition(new Coordinates(coordsArray)) != wm.getFromPosition(coords)) {
 								System.err.println("Different value");
 								return;
 							}
@@ -2865,7 +2916,7 @@ final class Test {
 	static void sunflowerTesting() {
 		long initialValue = 100000;
 		LongSunflowerWithBackground2D ae1 = new LongSunflowerWithBackground2D(initialValue, 0);
-		SimpleLongSunflower2D ae2 = new SimpleLongSunflower2D(initialValue, 0);
+		SimpleLongSunflowerWithBackgroud2D ae2 = new SimpleLongSunflowerWithBackgroud2D(initialValue, 0);
 		compareAllSteps(ae1, ae2);
 	}
 	
@@ -3895,7 +3946,7 @@ final class Test {
 				while ((changed = ca.nextStep()) != null && changed);
 				System.out.println(ca.getClass().getSimpleName() + ": " + (System.currentTimeMillis() - millis));
 				if (changed == null) {
-					System.out.println("Only one step computed.");
+					System.out.println("Next step computing stopped due to null result.");
 				}
 			}
 		} catch (Exception e) {

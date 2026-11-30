@@ -24,6 +24,14 @@ public class IsotropicHypercubicLongModel4D extends IsotropicHypercubicModel4D<I
 
 	@Override
 	public long getFromPosition(int w, int x, int y, int z) throws Exception {
+		int centerW = asymmetricSection.getMinW();
+		int centerX = asymmetricSection.getMinX();
+		int centerY = asymmetricSection.getMinY();
+		int centerZ = asymmetricSection.getMinZ();
+		w -= centerW;
+		x -= centerX;
+		y -= centerY;
+		z -= centerZ;
 		if (w < 0) w = -w;
 		if (x < 0) x = -x;
 		if (y < 0) y = -y;
@@ -52,6 +60,10 @@ public class IsotropicHypercubicLongModel4D extends IsotropicHypercubicModel4D<I
 				w = swp;
 			}
 		} while (!sorted);
+		w += centerW;
+		x += centerX;
+		y += centerY;
+		z += centerZ;
 		return asymmetricSection.getFromPosition(w, x, y, z);
 	}
 

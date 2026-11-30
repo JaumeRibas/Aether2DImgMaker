@@ -17,7 +17,6 @@
 package cellularautomata.model;
 
 import cellularautomata.Coordinates;
-import cellularautomata.Utils;
 
 public class IsotropicHypercubicLongModel<AsymmetricSection_Type extends IsotropicHypercubicLongModelAsymmetricSection> extends IsotropicHypercubicModel<AsymmetricSection_Type> implements LongModel {
 	
@@ -27,10 +26,7 @@ public class IsotropicHypercubicLongModel<AsymmetricSection_Type extends Isotrop
 
 	@Override
 	public long getFromPosition(Coordinates coordinates) throws Exception {
-		int[] coordsArray = coordinates.getCopyAsArray();
-		Utils.abs(coordsArray);
-		Utils.sortDescending(coordsArray);
-		return asymmetricSection.getFromPosition(new Coordinates(coordsArray));
+		return asymmetricSection.getFromPosition(getAsymmetricSectionCoordinates(coordinates));
 	}
 
 }

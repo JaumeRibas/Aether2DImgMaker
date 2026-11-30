@@ -25,7 +25,7 @@ import org.apache.commons.math3.fraction.BigFraction;
 import cellularautomata.arrays.HypercubicBigFractionArray;
 import cellularautomata.Utils;
 import cellularautomata.Coordinates;
-import cellularautomata.model.IsotropicHypercubicNumericModelAsymmetricSection;
+import cellularautomata.model.CenteredIsotropicHypercubicNumericModelAsymmetricSection;
 
 /**
  * Simplified implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton, with a single source initial configuration, for review and testing purposes
@@ -33,7 +33,7 @@ import cellularautomata.model.IsotropicHypercubicNumericModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class SimpleBfAetherInfinity implements IsotropicHypercubicNumericModelAsymmetricSection<BigFraction> {//TODO fix 1D error
+public class SimpleBfAetherInfinity implements CenteredIsotropicHypercubicNumericModelAsymmetricSection<BigFraction> {//TODO fix 1D error
 
 	private final int gridDimension;
 	private long step;
@@ -236,7 +236,7 @@ public class SimpleBfAetherInfinity implements IsotropicHypercubicNumericModelAs
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/" + gridDimension + "D/";
 		if (!isPositive) path += "-";
 		path += "infinity";
@@ -249,7 +249,7 @@ public class SimpleBfAetherInfinity implements IsotropicHypercubicNumericModelAs
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.getSide() - 1 - originIndex;
 	}
 	

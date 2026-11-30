@@ -56,8 +56,8 @@ public class LongAetherBoundedGrid3D implements LongModel3D, Serializable {
 	private Boolean changed = null;
 	
 	/**
-	 * <p>Creates an instance with the given grid sides and single source value.</p>
-	 * <p>The minimum coordinate in all axes is 0, therefore, each coordinate of the single source must be in the [0, side) range.</p> 
+	 * <p>Creates an instance with the given grid sides and single source value.
+	 * The minimum coordinate in all axes is 0, therefore, each coordinate of the single source must be in the [0, side) range.</p> 
 	 * 
 	 * @param xSide
 	 * @param ySide
@@ -315,7 +315,7 @@ public class LongAetherBoundedGrid3D implements LongModel3D, Serializable {
 	@Override
 	public String getSubfolderPath() {
 		return getName() + "/3D/bounded_grid/" + xSide + "x" + ySide + "x" + zSide 
-				+ "/(" + singleSourceX + "," + singleSourceY + "," + singleSourceZ + ")=" + singleSourceValue;
+				+ "/step0(" + singleSourceX + "," + singleSourceY + "," + singleSourceZ + ")=" + singleSourceValue;
 	}
 
 	@Override

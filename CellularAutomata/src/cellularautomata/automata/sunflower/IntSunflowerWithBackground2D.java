@@ -22,7 +22,7 @@ import java.util.Arrays;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareIntArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareIntArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton in 2D with a single source initial configuration
@@ -30,7 +30,7 @@ import cellularautomata.model2d.IsotropicSquareIntArrayModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class IntSunflowerWithBackground2D extends IsotropicSquareIntArrayModelAsymmetricSection {
+public class IntSunflowerWithBackground2D extends CenteredIsotropicSquareIntArrayModelAsymmetricSection {
 	
 	private final int initialValue;
 	private final int backgroundValue;
@@ -216,7 +216,7 @@ public class IntSunflowerWithBackground2D extends IsotropicSquareIntArrayModelAs
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.length - 1;
 	}
 	
@@ -244,7 +244,7 @@ public class IntSunflowerWithBackground2D extends IsotropicSquareIntArrayModelAs
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue + "/" + backgroundValue;
 	}
 

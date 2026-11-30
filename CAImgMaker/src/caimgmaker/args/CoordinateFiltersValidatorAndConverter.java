@@ -55,14 +55,14 @@ public class CoordinateFiltersValidatorAndConverter implements IParameterValidat
 			if (coordinate < 0) {
 				throw new ParameterException(String.format(AetherImgMaker.messages.getString("invalid-index-in-coord-filter-format"), filterPosition));
 			}
-			int indexOfOperator = matcher.end();
-			char operatorCharacter = strFilter.charAt(indexOfOperator);
+			int operatorIndex = matcher.end();
+			char operatorCharacter = strFilter.charAt(operatorIndex);
 			switch (operatorCharacter) {
 			case '=':
 				if (matcher.find())
 				{
 					int referenceCoordinate = Integer.parseInt(matcher.group()) - 1;
-					boolean isCoordinateOpposite = strFilter.charAt(indexOfOperator + 1) == '-';
+					boolean isCoordinateOpposite = strFilter.charAt(operatorIndex + 1) == '-';
 					if (referenceCoordinate < 0) {
 						throw new ParameterException(String.format(AetherImgMaker.messages.getString("invalid-index-in-coord-filter-format"), filterPosition));
 					}
@@ -70,22 +70,22 @@ public class CoordinateFiltersValidatorAndConverter implements IParameterValidat
 						throw new ParameterException(String.format(AetherImgMaker.messages.getString("coord-relative-to-itself-format"), filterPosition));
 					}	
 					int offset = 0;
-					int endOfMatch = matcher.end();
-					if (endOfMatch != strFilter.length()) {
-						offset = Integer.parseInt(strFilter.substring(endOfMatch));
+					int matchEnd = matcher.end();
+					if (matchEnd != strFilter.length()) {
+						offset = Integer.parseInt(strFilter.substring(matchEnd));
 					}			
 					validateAndAddRelativeFilter(filterPosition, resultingFilters, coordinate, referenceCoordinate, isCoordinateOpposite, offset);
 				} else {
-					int value = Integer.parseInt(strFilter.substring(indexOfOperator + 1));
+					int value = Integer.parseInt(strFilter.substring(operatorIndex + 1));
 					validateAndAddAbsoluteFilter(filterPosition, resultingFilters, coordinate, value);
 				}	
 				break;
 			case '<':
-				int max = Integer.parseInt(strFilter.substring(indexOfOperator + 1)) - 1;
+				int max = Integer.parseInt(strFilter.substring(operatorIndex + 1)) - 1;
 				validateAndAddMaxFilter(filterPosition, resultingFilters, coordinate, max);
 				break;
 			case '>':
-				int min = Integer.parseInt(strFilter.substring(indexOfOperator + 1)) + 1;
+				int min = Integer.parseInt(strFilter.substring(operatorIndex + 1)) + 1;
 				validateAndAddMinFilter(filterPosition, resultingFilters, coordinate, min);
 				break;
 			}

@@ -42,6 +42,10 @@ import cellularautomata.model2d.Model2D;
 import cellularautomata.model2d.ObjectModel2D;
 import cellularautomata.numbers.BigInt;
 
+import static cellularautomata.Constants.ABC_LENGTH;
+import static cellularautomata.Constants.CHARACTER_BEFORE_ZERO;
+import static cellularautomata.Constants.CHARACTER_AFTER_NINE;
+
 public final class Utils {
 	
 	private Utils() {}
@@ -54,37 +58,40 @@ public final class Utils {
 			if (firstChar == '-') {
 				valid = length != 1;
 			} else {
-				valid = Constants.BASE_TEN_DIGITS.indexOf(firstChar) != -1;
+				valid = firstChar > CHARACTER_BEFORE_ZERO 
+						&& firstChar < CHARACTER_AFTER_NINE;
 			}
 			for (int i = 1; i != length && valid; i++) {
-				valid = Constants.BASE_TEN_DIGITS.indexOf(str.charAt(i)) != -1;
+				char currentChar = str.charAt(0);
+				valid = currentChar > CHARACTER_BEFORE_ZERO
+						&& currentChar < CHARACTER_AFTER_NINE;
 			}
 		}
 		return valid;
 	}
 	
 	public static boolean isEvenPosition(int[] coordinates) {
-		boolean isEven = true;
+		int sum = 0;
 		for (int i = 0; i != coordinates.length; i++) {
-			isEven = isEven == (coordinates[i]%2 == 0);
+			sum += coordinates[i];//it's OK if it overflows
 		}
-		return isEven;
+		return sum%2 == 0;
 	}
 	
 	public static boolean isEvenPosition(Coordinates coordinates) {
-		boolean isEven = true;
+		int sum = 0;
 		for (int i = coordinates.getCount() - 1; i != -1; i--) {
-			isEven = isEven == (coordinates.get(i)%2 == 0);
+			sum += coordinates.get(i);//it's OK if it overflows
 		}
-		return isEven;
+		return sum%2 == 0;
 	}
 	
 	public static int getRandomInt(int min, int max) {
-		return ThreadLocalRandom.current().nextInt(min, max + 1);
+		return ThreadLocalRandom.current().nextInt(min, max + 1); //it breaks if max == Integer.MAX_VALUE
 	}
 	
 	/**
-	 * Adds a value to each element of an array
+	 * Adds a value to each element of an array, modifying it in place.
 	 * 
 	 * @param array
 	 * @param value
@@ -93,6 +100,38 @@ public final class Utils {
 	public static void addToArray(int[] array, int value) {
 		for (int i = 0; i < array.length; i++) {
 			array[i] += value;
+		}
+	}
+	
+	/**
+	 * <p>Adds the values from one array ({@code toAdd}) to the corresponding values of another array ({@code target}), modifying the {@code target} array in place.
+	 * The operation is performed element-wise on pairs of values at the same index.
+	 * It processes all indices from {@code 0} to {@code length - 1}, inclusive, where {@code length} is the third parameter specifying how many elements to process.
+	 * This method does not support {@code null} arrays or cases where {@code length} is negative or exceeds the length of the shorter array.</p>
+	 * 
+	 * @param target
+	 * @param toAdd
+	 * @param length
+	 */
+	public static void addToArray(int[] target, int[] toAdd, int length) {
+		for (int i = 0; i != length; i++) {
+			target[i] += toAdd[i];
+		}
+	}
+	
+	/**
+	 * <p>Subtracts the values from one array ({@code toSubtract}) from the corresponding values of another array ({@code target}), modifying the {@code target} array in place.
+	 * The operation is performed element-wise on pairs of values at the same index.
+	 * It processes all indices from {@code 0} to {@code length - 1}, inclusive, where {@code length} is the third parameter specifying how many elements to process.
+	 * This method does not support {@code null} arrays or cases where {@code length} is negative or exceeds the length of the shorter array.</p>
+	 * 
+	 * @param target
+	 * @param toSubtract
+	 * @param length
+	 */
+	public static void subtractFromArray(int[] target, int[] toSubtract, int length) {
+		for (int i = 0; i != length; i++) {
+			target[i] -= toSubtract[i];
 		}
 	}
 	
@@ -155,9 +194,9 @@ public final class Utils {
 	
 	public static String getAxisLabel(int dimension, int axisIndex) {
 		if (dimension < 3) {
-			return Constants.LOWERCASE_ABC[axisIndex + 23];// letter 'x'
-		} else if (dimension <= Constants.ABC_LENGTH) {
-			return Constants.LOWERCASE_ABC[Constants.ABC_LENGTH - dimension + axisIndex];
+			return String.valueOf((char)('x' + axisIndex));
+		} else if (dimension <= ABC_LENGTH) {
+			return String.valueOf((char)('a' + ABC_LENGTH - dimension + axisIndex));
 		} else {
 			return "x" + (axisIndex + 1);
 		}
@@ -165,9 +204,9 @@ public final class Utils {
 	
 	public static String getUpperCaseAxisLabel(int dimension, int axisIndex) {
 		if (dimension < 3) {
-			return Constants.UPPERCASE_ABC[axisIndex + 23];// letter 'x'
-		} else if (dimension <= Constants.ABC_LENGTH) {
-			return Constants.UPPERCASE_ABC[Constants.ABC_LENGTH - dimension + axisIndex];
+			return String.valueOf((char)('X' + axisIndex));
+		} else if (dimension <= ABC_LENGTH) {
+			return String.valueOf((char)('A' + ABC_LENGTH - dimension + axisIndex));
 		} else {
 			return "X" + (axisIndex + 1);
 		}
@@ -1256,10 +1295,10 @@ public final class Utils {
 	}
 	
 	/**
-	 * <p>Returns a plain text {@link String} representing the number, or {@link null} if no {@link String} shorter or equal to {@link maxLength} can be obtained.</p>
-	 * <p>The way this {@link String} is obtained is by initially representing the number in base 10. If the length is greater than {@link maxLength}, 
-	 * then base equal to {@link Character#MAX_RADIX} is tested, appending a suffix to denote the base.</p>
-	 * <p>The format of this suffix is that of a plain text representation of a subscript: "_{base}".</p>
+	 * <p>Returns a plain text {@link String} representing the number, or {@link null} if no {@link String} shorter or equal to {@link maxLength} can be obtained.
+	 * The way this {@link String} is obtained is by initially representing the number in base 10. If the length is greater than {@link maxLength}, 
+	 * then base equal to {@link Character#MAX_RADIX} is tested, appending a suffix to denote the base.
+	 * The format of this suffix is that of a plain text representation of a subscript: "_{base}".</p>
 	 * 
 	 * @param number the number to be converted to {@link String}
 	 * @param maxLength the length the resulting {@link String} cannot exceed
@@ -1328,15 +1367,6 @@ public final class Utils {
 		for (int i = array.length - 1; i != -1; i--) {
 			fillWithRandomValues(array[i], generator);
 		}
-	}
-	
-	public static boolean contains(int[] array, int element) {
-		for (int i = 0; i != array.length; i++) {
-			if (array[i] == element) {
-				return true;
-			}
-		}
-		return false;
 	}
 	
 	public static boolean isHyperrectangular(int[][] array) {

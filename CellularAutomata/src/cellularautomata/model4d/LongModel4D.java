@@ -27,8 +27,7 @@ import cellularautomata.numbers.BigInt;
 public interface LongModel4D extends Model4D, LongModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param w the position on the w-axis 
 	 * @param x the position on the x-axis
@@ -46,17 +45,17 @@ public interface LongModel4D extends Model4D, LongModel {
 
 	@Override
 	default long[] getMinAndMax() throws Exception {
-		int maxW = getMaxW(), minW = getMinW(), maxX, minX, maxY, minY, maxZ, minZ;
 		long minValue = Long.MAX_VALUE, maxValue = Long.MIN_VALUE;
+		int maxW = getMaxW(), minW = getMinW();
 		for (int w = minW; w <= maxW; w++) {
-			minX = getMinXAtW(w);
-			maxX = getMaxXAtW(w);
+			int minX = getMinXAtW(w);
+			int maxX = getMaxXAtW(w);
 			for (int x = minX; x <= maxX; x++) {
-				minY = getMinYAtWX(w, x);
-				maxY = getMaxYAtWX(w, x);
+				int minY = getMinYAtWX(w, x);
+				int maxY = getMaxYAtWX(w, x);
 				for (int y = minY; y <= maxY; y++) {
-					minZ = getMinZ(w, x, y);
-					maxZ = getMaxZ(w, x, y);
+					int minZ = getMinZ(w, x, y);
+					int maxZ = getMaxZ(w, x, y);
 					for (int z = minZ; z <= maxZ; z++) {
 						long value = getFromPosition(w, x, y, z);
 						if (value > maxValue)
@@ -73,18 +72,18 @@ public interface LongModel4D extends Model4D, LongModel {
 	@Override
 	default long[] getEvenOddPositionsMinAndMax(boolean isEven) throws Exception {
 		boolean anyPositionMatches = false;
-		int maxW = getMaxW(), minW = getMinW(), maxX, minX, maxY, minY, maxZ, minZ;
 		long minValue = Long.MAX_VALUE, maxValue = Long.MIN_VALUE;
+		int maxW = getMaxW(), minW = getMinW();
 		for (int w = minW; w <= maxW; w++) {
-			minX = getMinXAtW(w);
-			maxX = getMaxXAtW(w);
+			int minX = getMinXAtW(w);
+			int maxX = getMaxXAtW(w);
 			for (int x = minX; x <= maxX; x++) {
-				minY = getMinYAtWX(w, x);
-				maxY = getMaxYAtWX(w, x);
+				int minY = getMinYAtWX(w, x);
+				int maxY = getMaxYAtWX(w, x);
 				for (int y = minY; y <= maxY; y++) {
-					minZ = getMinZ(w, x, y);
-					maxZ = getMaxZ(w, x, y);
-					boolean isPositionEven = (minZ+w+x+y)%2 == 0;
+					int minZ = getMinZ(w, x, y);
+					int maxZ = getMaxZ(w, x, y);
+					boolean isPositionEven = (minZ+w+x+y)%2 == 0;//it's ok if it overflows
 					if (isPositionEven != isEven) {
 						minZ++;
 					}
@@ -105,16 +104,16 @@ public interface LongModel4D extends Model4D, LongModel {
 	@Override
 	default BigInt getTotal() throws Exception {
 		BigInt total = BigInt.ZERO;
-		int maxW = getMaxW(), minW = getMinW(), maxX, minX, maxY, minY, maxZ, minZ;
+		int maxW = getMaxW(), minW = getMinW();
 		for (int w = minW; w <= maxW; w++) {
-			minX = getMinXAtW(w);
-			maxX = getMaxXAtW(w);
+			int minX = getMinXAtW(w);
+			int maxX = getMaxXAtW(w);
 			for (int x = minX; x <= maxX; x++) {
-				minY = getMinYAtWX(w, x);
-				maxY = getMaxYAtWX(w, x);
+				int minY = getMinYAtWX(w, x);
+				int maxY = getMaxYAtWX(w, x);
 				for (int y = minY; y <= maxY; y++) {
-					minZ = getMinZ(w, x, y);
-					maxZ = getMaxZ(w, x, y);
+					int minZ = getMinZ(w, x, y);
+					int maxZ = getMaxZ(w, x, y);
 					for (int z = minZ; z <= maxZ; z++) {
 						total = total.add(BigInt.valueOf(getFromPosition(w, x, y, z)));
 					}

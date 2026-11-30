@@ -26,8 +26,7 @@ import cellularautomata.model4d.ObjectModel4D;
 public interface ObjectModel5D<Object_Type> extends Model5D, ObjectModel<Object_Type> {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param v the position on the v-axis 
 	 * @param w the position on the w-axis 

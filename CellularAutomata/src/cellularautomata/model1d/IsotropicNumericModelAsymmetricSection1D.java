@@ -21,7 +21,7 @@ import org.apache.commons.math3.FieldElement;
 public interface IsotropicNumericModelAsymmetricSection1D<Number_Type extends FieldElement<Number_Type> & Comparable<Number_Type>> extends IsotropicObjectModelAsymmetricSection1D<Number_Type>, NumericModel1D<Number_Type> {
 	
 	@Override
-	default NumericModel1D<Number_Type> wholeGrid() {
+	default NumericModel1D<Number_Type> wholeIsotropicModel() {
 		return new IsotropicNumericModel1D<Number_Type>(this);
 	}
 

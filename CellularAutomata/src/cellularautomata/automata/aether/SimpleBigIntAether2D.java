@@ -25,7 +25,7 @@ import cellularautomata.Constants;
 import cellularautomata.Direction;
 import cellularautomata.Utils;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model2d.IsotropicSquareNumericModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareNumericModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -34,7 +34,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class SimpleBigIntAether2D implements IsotropicSquareNumericModelAsymmetricSection<BigInt> {
+public class SimpleBigIntAether2D implements CenteredIsotropicSquareNumericModelAsymmetricSection<BigInt> {
 	
 	/** 2D array representing the grid **/
 	private BigInt[][] grid;
@@ -48,7 +48,7 @@ public class SimpleBigIntAether2D implements IsotropicSquareNumericModelAsymmetr
 	/** Whether or not the values reached the bounds of the array */
 	private boolean boundsReached;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 	
@@ -219,7 +219,7 @@ public class SimpleBigIntAether2D implements IsotropicSquareNumericModelAsymmetr
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -255,7 +255,7 @@ public class SimpleBigIntAether2D implements IsotropicSquareNumericModelAsymmetr
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + folderName;
 	}
 }

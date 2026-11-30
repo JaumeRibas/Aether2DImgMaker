@@ -22,7 +22,7 @@ public interface IsotropicHypercubicNumericModelAsymmetricSection5D<Number_Type 
 	extends NumericModel5D<Number_Type>, IsotropicHypercubicObjectModelAsymmetricSection5D<Number_Type> {
 
 	@Override
-	default NumericModel5D<Number_Type> wholeGrid() {
+	default NumericModel5D<Number_Type> wholeIsotropicModel() {
 		return new IsotropicHypercubicNumericModel5D<Number_Type>(this);
 	}
 }

@@ -21,7 +21,7 @@ import java.io.IOException;
 import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
-import cellularautomata.model2d.IsotropicSquareNumericModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareNumericModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton in 2D with a single source initial configuration of infinity
@@ -29,7 +29,7 @@ import cellularautomata.model2d.IsotropicSquareNumericModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class SimpleBfSunflowerInfinity2D implements IsotropicSquareNumericModelAsymmetricSection<BigFraction> {	
+public class SimpleBfSunflowerInfinity2D implements CenteredIsotropicSquareNumericModelAsymmetricSection<BigFraction> {	
 	
 	/** 2D array representing the grid **/
 	private BigFraction[][] grid;
@@ -114,7 +114,7 @@ public class SimpleBfSunflowerInfinity2D implements IsotropicSquareNumericModelA
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -141,7 +141,7 @@ public class SimpleBfSunflowerInfinity2D implements IsotropicSquareNumericModelA
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/infinity";
 	}
 }

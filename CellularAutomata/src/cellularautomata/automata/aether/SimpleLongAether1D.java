@@ -23,7 +23,7 @@ import java.util.List;
 
 import cellularautomata.Direction;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model1d.IsotropicLongModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicLongModelAsymmetricSection1D;
 
 /**
  * Simplified implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 1D, with a single source initial configuration, for review and testing purposes
@@ -31,7 +31,7 @@ import cellularautomata.model1d.IsotropicLongModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class SimpleLongAether1D implements IsotropicLongModelAsymmetricSection1D {	
+public class SimpleLongAether1D implements CenteredIsotropicLongModelAsymmetricSection1D {	
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -9223372036854775807L;
@@ -184,7 +184,7 @@ public class SimpleLongAether1D implements IsotropicLongModelAsymmetricSection1D
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -215,7 +215,7 @@ public class SimpleLongAether1D implements IsotropicLongModelAsymmetricSection1D
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/1D/" + initialValue;
 	}
 

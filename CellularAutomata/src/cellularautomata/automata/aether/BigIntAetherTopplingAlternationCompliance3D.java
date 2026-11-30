@@ -21,10 +21,10 @@ import java.io.IOException;
 import cellularautomata.Constants;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model3d.IsotropicCubicBooleanArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicBooleanArrayModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
-public class BigIntAetherTopplingAlternationCompliance3D extends IsotropicCubicBooleanArrayModelAsymmetricSection {
+public class BigIntAetherTopplingAlternationCompliance3D extends CenteredIsotropicCubicBooleanArrayModelAsymmetricSection {
 	
 	private static final BigInt two = BigInt.valueOf(2);
 	private static final BigInt three = BigInt.valueOf(3);
@@ -42,7 +42,7 @@ public class BigIntAetherTopplingAlternationCompliance3D extends IsotropicCubicB
 	private Boolean changed = null;
 	private int maxX;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 	
@@ -2233,7 +2233,7 @@ public class BigIntAetherTopplingAlternationCompliance3D extends IsotropicCubicB
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -2257,7 +2257,7 @@ public class BigIntAetherTopplingAlternationCompliance3D extends IsotropicCubicB
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/3D/" + folderName + "/toppling_alternation_compliance";
 	}
 	

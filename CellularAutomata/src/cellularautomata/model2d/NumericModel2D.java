@@ -53,7 +53,7 @@ public interface NumericModel2D<Number_Type extends FieldElement<Number_Type> & 
 		for (; x <= maxX && maxValue == null; x++) {
 			int minY = getMinY(x);
 			int maxY = getMaxY(x);
-			boolean isPositionEven = (minY+x)%2 == 0;
+			boolean isPositionEven = (minY+x)%2 == 0;//it's ok if it overflows
 			if (isPositionEven != isEven) {
 				minY++;
 			}
@@ -99,26 +99,21 @@ public interface NumericModel2D<Number_Type extends FieldElement<Number_Type> & 
 		if (isXEven != isEven) {
 			x++;
 		}
-		for (; x <= maxX && maxValue == null; x += 2) {
-			int minY = getMinY(x);
-			int maxY = getMaxY(x);
-			if (minY <= maxY) {
-				Number_Type value = getFromPosition(x, minY);
-				maxValue = value;
-				minValue = value;
-				for (int y = minY + 1; y <= maxY; y++) {
-					value = getFromPosition(x, y);
-					if (value.compareTo(minValue) < 0) {
-						minValue = value;
-					} else if (value.compareTo(maxValue) > 0) {
-						maxValue = value;
-					}
+		for (; x <= maxX && minValue == null; x += 2) {
+			int minY = getMinY(x), maxY = getMaxY(x);
+			Number_Type value = getFromPosition(x, minY);	
+			minValue = maxValue = value;
+			for (int y = minY + 1; y <= maxY; y++) {
+				value = getFromPosition(x, y);
+				if (value.compareTo(minValue) < 0) {
+					minValue = value;
+				} else if (value.compareTo(maxValue) > 0) {
+					maxValue = value;
 				}
 			}
 		}
 		for (; x <= maxX; x += 2) {
-			int minY = getMinY(x);
-			int maxY = getMaxY(x);
+			int minY = getMinY(x), maxY = getMaxY(x);
 			for (int y = minY; y <= maxY; y++) {
 				Number_Type value = getFromPosition(x, y);
 				if (value.compareTo(minValue) < 0) {

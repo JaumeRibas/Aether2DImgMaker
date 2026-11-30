@@ -16,12 +16,21 @@
  */
 package cellularautomata.model;
 
+import cellularautomata.Coordinates;
+import cellularautomata.Utils;
+
 public class IsotropicHypercubicModel<AsymmetricSection_Type extends IsotropicHypercubicModelAsymmetricSection> implements Model {
 	
 	protected final AsymmetricSection_Type asymmetricSection;
+	protected int[] centerCoordinates;
 	
 	public IsotropicHypercubicModel(AsymmetricSection_Type asymmetricSection) {
 		this.asymmetricSection = asymmetricSection;
+		centerCoordinates = asymmetricSection.getMinCoordinates().getCopyAsArray();
+	}
+	
+	public AsymmetricSection_Type asymmetricSection() {
+		return asymmetricSection;
 	}
 
 	@Override
@@ -36,22 +45,24 @@ public class IsotropicHypercubicModel<AsymmetricSection_Type extends IsotropicHy
 
 	@Override
 	public int getMinCoordinate(int axis) {
-		return -asymmetricSection.getSize();
+		return asymmetricSection.getMinCoordinate(axis) - asymmetricSection.getSize() + 1;
 	}
 
 	@Override
 	public int getMaxCoordinate(int axis) {
-		return asymmetricSection.getSize();
+		return asymmetricSection.getMaxCoordinate(axis);
 	}
 
 	@Override
 	public String getSubfolderPath() {
-		return asymmetricSection.getWholeGridSubfolderPath();
+		return asymmetricSection.getWholeIsotropicModelSubfolderPath();
 	}
 
 	@Override
 	public Boolean nextStep() throws Exception {
-		return asymmetricSection.nextStep();
+		Boolean result = asymmetricSection.nextStep();
+		centerCoordinates = asymmetricSection.getMinCoordinates().getCopyAsArray();
+		return result;
 	}
 
 	@Override
@@ -72,5 +83,19 @@ public class IsotropicHypercubicModel<AsymmetricSection_Type extends IsotropicHy
 	@Override
 	public void backUp(String backupPath, String backupName) throws Exception {
 		asymmetricSection.backUp(backupPath, backupName);
+	}
+	
+	public Coordinates getCenterCoordinates() {
+		return asymmetricSection.getMinCoordinates();
+	}
+	
+	protected Coordinates getAsymmetricSectionCoordinates(Coordinates coordinates) {
+		int[] coordsArray = coordinates.getCopyAsArray();
+		int coordsLength = coordsArray.length;
+		Utils.subtractFromArray(coordsArray, centerCoordinates, coordsLength);
+		Utils.abs(coordsArray);
+		Utils.sortDescending(coordsArray);
+		Utils.addToArray(coordsArray, centerCoordinates, coordsLength);
+		return new Coordinates(coordsArray);
 	}
 }

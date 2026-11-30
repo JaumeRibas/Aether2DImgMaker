@@ -26,7 +26,7 @@ import caimgmaker.args.InitialConfigParameterValue.InitialConfigType;
 import cellularautomata.automata.aether.BigIntAether2D;
 import cellularautomata.automata.aether.BigIntAetherTopplingAlternationCompliance2D;
 import cellularautomata.automata.aether.BigIntAether3D;
-import cellularautomata.automata.aether.BigIntAetherCubicGrid3D;
+import cellularautomata.automata.aether.BigIntAetherCubicGrid;
 import cellularautomata.automata.aether.BigIntAetherTopplingAlternationCompliance3D;
 import cellularautomata.automata.aether.BigIntAether4D;
 import cellularautomata.automata.aether.BigIntAetherTopplingAlternationCompliance4D;
@@ -50,7 +50,7 @@ import cellularautomata.automata.aether.LongAetherTopplingAlternationCompliance1
 import cellularautomata.automata.aether.LongAether2D;
 import cellularautomata.automata.aether.LongAetherTopplingAlternationCompliance2D;
 import cellularautomata.automata.aether.LongAether3D;
-import cellularautomata.automata.aether.LongAetherCubicGrid3D;
+import cellularautomata.automata.aether.LongAetherCubicGrid;
 import cellularautomata.automata.aether.LongAetherTopplingAlternationCompliance3D;
 import cellularautomata.automata.aether.LongAether4D;
 import cellularautomata.automata.aether.LongAetherTopplingAlternationCompliance4D;
@@ -364,20 +364,20 @@ public final class AetherFactory {
 		} else {
 			if (args.backupToRestorePath == null) {
 				if (args.initialConfiguration.type == InitialConfigType.SINGLE_SOURCE) { 
-					if (args.initialConfiguration.singleSource.compareTo(BigInt.valueOf(LongAetherCubicGrid3D.MAX_INITIAL_VALUE)) <= 0
-							&& args.initialConfiguration.singleSource.compareTo(BigInt.valueOf(LongAetherCubicGrid3D.MIN_INITIAL_VALUE)) >= 0) {
-						model = new LongAetherCubicGrid3D(args.grid.side, args.initialConfiguration.singleSource.longValue());
+					if (args.initialConfiguration.singleSource.compareTo(BigInt.valueOf(LongAetherCubicGrid.MAX_INITIAL_VALUE)) <= 0
+							&& args.initialConfiguration.singleSource.compareTo(BigInt.valueOf(LongAetherCubicGrid.MIN_INITIAL_VALUE)) >= 0) {
+						model = new LongAetherCubicGrid(args.grid.side, args.initialConfiguration.singleSource.longValue());
 					} else {
-						model = new BigIntAetherCubicGrid3D(args.grid.side, args.initialConfiguration.singleSource);
+						model = new BigIntAetherCubicGrid(args.grid.side, args.initialConfiguration.singleSource);
 					}
 				} else {
 					System.out.printf(messages.getString("initial-config-not-supported-format"), args.model);
 				}
 			} else {
 				try {
-					model = new LongAetherCubicGrid3D(args.backupToRestorePath);							
+					model = new LongAetherCubicGrid(args.backupToRestorePath);							
 				} catch (Exception ex1) {
-					model = new BigIntAetherCubicGrid3D(args.backupToRestorePath);			
+					model = new BigIntAetherCubicGrid(args.backupToRestorePath);			
 				}
 			}
 		}

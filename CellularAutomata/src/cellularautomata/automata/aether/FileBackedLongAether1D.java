@@ -23,7 +23,7 @@ import java.io.RandomAccessFile;
 import java.util.HashMap;
 
 import cellularautomata.model.FileBackedModel;
-import cellularautomata.model1d.IsotropicLongModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicLongModelAsymmetricSection1D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 1D with a single source initial configuration
@@ -31,7 +31,7 @@ import cellularautomata.model1d.IsotropicLongModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class FileBackedLongAether1D extends FileBackedModel implements IsotropicLongModelAsymmetricSection1D {
+public class FileBackedLongAether1D extends FileBackedModel implements CenteredIsotropicLongModelAsymmetricSection1D {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -9223372036854775807L;
@@ -74,10 +74,9 @@ public class FileBackedLongAether1D extends FileBackedModel implements Isotropic
 		RandomAccessFile newGrid = null;
 		try {
 			boolean changed = false;
-			long currentValue, greaterXNeighborValue, smallerXNeighborValue;
 			//x = 0
-			currentValue = getFromPosition(0);
-			greaterXNeighborValue = getFromPosition(1);
+			long currentValue = getFromPosition(0);
+			long greaterXNeighborValue = getFromPosition(1);
 			File newFile = new File(getGridFolderPath() + File.separator + String.format(FILE_NAME_FORMAT, step + 1));
 			newGrid = new RandomAccessFile(newFile, "rw");
 			newGrid.setLength((maxX + 4)*POSITION_BYTES);//this method doesn't ensure the contents of the file will be empty
@@ -96,7 +95,7 @@ public class FileBackedLongAether1D extends FileBackedModel implements Isotropic
 			}
 			//x = 1
 			//reuse values obtained previously
-			smallerXNeighborValue = currentValue;
+			long smallerXNeighborValue = currentValue;
 			currentValue = greaterXNeighborValue;
 			greaterXNeighborValue = getFromPosition(2);
 			if (smallerXNeighborValue < currentValue) {
@@ -302,7 +301,7 @@ public class FileBackedLongAether1D extends FileBackedModel implements Isotropic
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -326,7 +325,7 @@ public class FileBackedLongAether1D extends FileBackedModel implements Isotropic
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/1D/" + initialValue;
 	}
 	

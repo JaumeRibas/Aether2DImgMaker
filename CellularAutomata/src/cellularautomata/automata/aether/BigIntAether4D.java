@@ -21,7 +21,7 @@ import java.io.IOException;
 import cellularautomata.Constants;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model4d.IsotropicHypercubicNumericArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -30,7 +30,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class BigIntAether4D extends IsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt> {
+public class BigIntAether4D extends CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt> {
 
 	private static final BigInt two = BigInt.valueOf(2);
 	private static final BigInt three = BigInt.valueOf(3);
@@ -43,7 +43,7 @@ public class BigIntAether4D extends IsotropicHypercubicNumericArrayModelAsymmetr
 	private int maxW;
 	private Boolean changed = null;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 
@@ -4158,7 +4158,7 @@ public class BigIntAether4D extends IsotropicHypercubicNumericArrayModelAsymmetr
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxW;
 	}
 
@@ -4201,7 +4201,7 @@ public class BigIntAether4D extends IsotropicHypercubicNumericArrayModelAsymmetr
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + folderName;
 	}
 

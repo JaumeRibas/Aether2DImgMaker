@@ -24,7 +24,7 @@ import java.util.HashMap;
 
 import cellularautomata.Utils;
 import cellularautomata.model.FileBackedModel;
-import cellularautomata.model2d.IsotropicSquareLongModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareLongModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 2D with a single source initial configuration
@@ -32,7 +32,7 @@ import cellularautomata.model2d.IsotropicSquareLongModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class FileBackedLongAether2D extends FileBackedModel implements IsotropicSquareLongModelAsymmetricSection {
+public class FileBackedLongAether2D extends FileBackedModel implements CenteredIsotropicSquareLongModelAsymmetricSection {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -6148914691236517205L;
@@ -76,10 +76,9 @@ public class FileBackedLongAether2D extends FileBackedModel implements Isotropic
 		RandomAccessFile newGrid = null;
 		try {
 			boolean changed = false;
-			long currentValue, greaterXNeighborValue, smallerXNeighborValue, greaterYNeighborValue, smallerYNeighborValue;
 			// x = 0, y = 0
-			currentValue = getFromPosition(0, 0);
-			greaterXNeighborValue = getFromPosition(1, 0);
+			long currentValue = getFromPosition(0, 0);
+			long greaterXNeighborValue = getFromPosition(1, 0);
 			File newFile = new File(getGridFolderPath() + File.separator + String.format(FILE_NAME_FORMAT, step + 1));
 			newGrid = new RandomAccessFile(newFile, "rw");
 			long newGridXLength = (maxX + 4);
@@ -107,9 +106,9 @@ public class FileBackedLongAether2D extends FileBackedModel implements Isotropic
 			int[] relevantAsymmetricNeighborShareMultipliers = new int[4];// to compensate for omitted symmetric positions
 			int[] relevantAsymmetricNeighborSymmetryCounts = new int[4];// to compensate for omitted symmetric positions
 			// reuse values obtained previously
-			smallerXNeighborValue = currentValue;
+			long smallerXNeighborValue = currentValue;
 			currentValue = greaterXNeighborValue;
-			greaterYNeighborValue = getFromPosition(1, 1);
+			long greaterYNeighborValue = getFromPosition(1, 1);
 			greaterXNeighborValue = getFromPosition(2, 0);
 			if (smallerXNeighborValue < currentValue) {
 				relevantAsymmetricNeighborValues[relevantAsymmetricNeighborCount] = smallerXNeighborValue;
@@ -148,7 +147,7 @@ public class FileBackedLongAether2D extends FileBackedModel implements Isotropic
 			}
 			// x = 1, y = 1
 			// reuse values obtained previously
-			smallerYNeighborValue = currentValue;
+			long smallerYNeighborValue = currentValue;
 			currentValue = greaterYNeighborValue;
 			greaterXNeighborValue = getFromPosition(2, 1);
 			if (smallerYNeighborValue < currentValue) {
@@ -1128,7 +1127,7 @@ public class FileBackedLongAether2D extends FileBackedModel implements Isotropic
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1152,7 +1151,7 @@ public class FileBackedLongAether2D extends FileBackedModel implements Isotropic
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue;
 	}
 	

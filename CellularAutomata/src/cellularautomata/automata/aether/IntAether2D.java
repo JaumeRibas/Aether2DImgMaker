@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareIntArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareIntArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 2D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model2d.IsotropicSquareIntArrayModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class IntAether2D extends IsotropicSquareIntArrayModelAsymmetricSection {
+public class IntAether2D extends CenteredIsotropicSquareIntArrayModelAsymmetricSection {
 	
 	public static final int MAX_INITIAL_VALUE = Integer.MAX_VALUE;
 	public static final int MIN_INITIAL_VALUE = -1431655765;
@@ -89,14 +89,13 @@ public class IntAether2D extends IsotropicSquareIntArrayModelAsymmetricSection {
 	public Boolean nextStep() {
 		int[][] newGrid = new int[maxX + 3][];
 		boolean changed = false;
-		int currentValue, greaterXNeighborValue;
 		int[] smallerXSlice = null, currentXSlice = grid[0], greaterXSlice = grid[1];
 		int[] newSmallerXSlice = null, newCurrentXSlice = new int[1], newGreaterXSlice = new int[2];// build new grid progressively to save memory 
 		newGrid[0] = newCurrentXSlice;
 		newGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		int currentValue = currentXSlice[0];
+		int greaterXNeighborValue = greaterXSlice[0];
 		if (greaterXNeighborValue < currentValue) {
 			int toShare = currentValue - greaterXNeighborValue;
 			int share = toShare/5;
@@ -1204,7 +1203,7 @@ public class IntAether2D extends IsotropicSquareIntArrayModelAsymmetricSection {
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1228,7 +1227,7 @@ public class IntAether2D extends IsotropicSquareIntArrayModelAsymmetricSection {
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue;
 	}
 

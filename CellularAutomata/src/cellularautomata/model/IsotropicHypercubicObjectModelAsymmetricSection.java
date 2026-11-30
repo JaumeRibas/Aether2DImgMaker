@@ -19,7 +19,7 @@ package cellularautomata.model;
 public interface IsotropicHypercubicObjectModelAsymmetricSection<Object_Type> extends ObjectModel<Object_Type>, IsotropicHypercubicModelAsymmetricSection {
 	
 	@Override
-	default ObjectModel<Object_Type> wholeGrid() {
+	default ObjectModel<Object_Type> wholeIsotropicModel() {
 		return new IsotropicHypercubicObjectModel<IsotropicHypercubicObjectModelAsymmetricSection<Object_Type>, Object_Type>(this);
 	}
 	

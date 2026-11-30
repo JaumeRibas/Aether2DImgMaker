@@ -24,7 +24,7 @@ import java.util.HashMap;
 
 import cellularautomata.Utils;
 import cellularautomata.model.FileBackedModel;
-import cellularautomata.model4d.IsotropicHypercubicLongModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicLongModelAsymmetricSection4D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 4D with a single source initial configuration
@@ -32,7 +32,7 @@ import cellularautomata.model4d.IsotropicHypercubicLongModelAsymmetricSection4D;
  * @author Jaume
  *
  */
-public class FileBackedLongAether4D extends FileBackedModel implements IsotropicHypercubicLongModelAsymmetricSection4D {
+public class FileBackedLongAether4D extends FileBackedModel implements CenteredIsotropicHypercubicLongModelAsymmetricSection4D {
 
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -2635249153387078803L;
@@ -4069,7 +4069,7 @@ public class FileBackedLongAether4D extends FileBackedModel implements Isotropic
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxW;
 	}
 
@@ -4093,7 +4093,7 @@ public class FileBackedLongAether4D extends FileBackedModel implements Isotropic
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + initialValue;
 	}
 	

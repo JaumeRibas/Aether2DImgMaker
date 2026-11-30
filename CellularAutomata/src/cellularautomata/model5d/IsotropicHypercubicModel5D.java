@@ -50,33 +50,33 @@ public class IsotropicHypercubicModel5D<AsymmetricSection_Type extends Isotropic
 	}
 
 	@Override
-	public int getMinV() { return -asymmetricSection.getSize(); }
+	public int getMinV() { return asymmetricSection.getMinV() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxV() { return asymmetricSection.getSize(); }
+	public int getMaxV() { return asymmetricSection.getMaxV(); }
 
 	@Override
-	public int getMinW() { return -asymmetricSection.getSize(); }
+	public int getMinW() { return asymmetricSection.getMinW() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxW() { return asymmetricSection.getSize(); }
+	public int getMaxW() { return asymmetricSection.getMaxW(); }
 
 	@Override
-	public int getMinX() { return -asymmetricSection.getSize(); }
+	public int getMinX() { return asymmetricSection.getMinX() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxX() { return asymmetricSection.getSize(); }
+	public int getMaxX() { return asymmetricSection.getMaxX(); }
 
 	@Override
-	public int getMinY() { return -asymmetricSection.getSize(); }
+	public int getMinY() { return asymmetricSection.getMinY() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxY() { return asymmetricSection.getSize(); }
+	public int getMaxY() { return asymmetricSection.getMaxY(); }
 
 	@Override
-	public int getMinZ() { return -asymmetricSection.getSize(); }
+	public int getMinZ() { return asymmetricSection.getMinZ() - asymmetricSection.getSize() + 1; }
 
 	@Override
-	public int getMaxZ() { return asymmetricSection.getSize(); }
+	public int getMaxZ() { return asymmetricSection.getMaxZ(); }
 
 }

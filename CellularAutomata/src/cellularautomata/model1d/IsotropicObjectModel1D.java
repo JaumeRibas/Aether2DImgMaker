@@ -25,7 +25,8 @@ public class IsotropicObjectModel1D<AsymmetricSection_Type extends IsotropicObje
 
 	@Override
 	public Object_Type getFromPosition(int x) throws Exception {
-		if (x < 0) x = -x;
+		int centerX = asymmetricSection.getMinX();
+		if (x < centerX) x = centerX + centerX - x;
 		return asymmetricSection.getFromPosition(x);
 	}
 

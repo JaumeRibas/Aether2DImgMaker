@@ -19,7 +19,7 @@ package cellularautomata.model;
 public interface IsotropicHypercubicLongModelAsymmetricSection extends LongModel, IsotropicHypercubicModelAsymmetricSection {
 	
 	@Override
-	default LongModel wholeGrid() {
+	default LongModel wholeIsotropicModel() {
 		return new IsotropicHypercubicLongModel<IsotropicHypercubicLongModelAsymmetricSection>(this);
 	}
 	

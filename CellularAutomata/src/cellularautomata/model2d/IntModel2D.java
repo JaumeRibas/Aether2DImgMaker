@@ -26,8 +26,7 @@ import cellularautomata.numbers.BigInt;
 public interface IntModel2D extends Model2D, IntModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param x the position on the x-axis
 	 * @param y the position on the y-axis
@@ -43,11 +42,11 @@ public interface IntModel2D extends Model2D, IntModel {
 	
 	@Override
 	default int[] getMinAndMax() throws Exception {
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY;
 		int maxValue = Integer.MIN_VALUE, minValue = Integer.MAX_VALUE;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinY(x);
-			maxY = getMaxY(x);
+			int minY = getMinY(x);
+			int maxY = getMaxY(x);
 			for (int y = minY; y <= maxY; y++) {
 				int value = getFromPosition(x, y);
 				if (value > maxValue)
@@ -67,7 +66,7 @@ public interface IntModel2D extends Model2D, IntModel {
 		for (int x = minX; x <= maxX; x++) {
 			int minY = getMinY(x);
 			int maxY = getMaxY(x);
-			boolean isPositionEven = (minY+x)%2 == 0;
+			boolean isPositionEven = (minY+x)%2 == 0;//it's ok if it overflows
 			if (isPositionEven != isEven) {
 				minY++;
 			}
@@ -133,10 +132,10 @@ public interface IntModel2D extends Model2D, IntModel {
 	@Override
 	default BigInt getTotal() throws Exception {
 		BigInt total = BigInt.ZERO;
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinY(x);
-			maxY = getMaxY(x);
+			int minY = getMinY(x);
+			int maxY = getMaxY(x);
 			for (int y = minY; y <= maxY; y++) {
 				total = total.add(BigInt.valueOf(getFromPosition(x, y)));
 			}	

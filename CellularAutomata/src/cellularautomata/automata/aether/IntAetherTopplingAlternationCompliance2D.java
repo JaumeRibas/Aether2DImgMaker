@@ -21,9 +21,9 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareBooleanArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanArrayModelAsymmetricSection;
 
-public class IntAetherTopplingAlternationCompliance2D extends IsotropicSquareBooleanArrayModelAsymmetricSection {
+public class IntAetherTopplingAlternationCompliance2D extends CenteredIsotropicSquareBooleanArrayModelAsymmetricSection {
 	
 	public static final int MAX_INITIAL_VALUE = Integer.MAX_VALUE;
 	public static final int MIN_INITIAL_VALUE = -1431655765;
@@ -100,7 +100,6 @@ public class IntAetherTopplingAlternationCompliance2D extends IsotropicSquareBoo
 		grid = null;
 		grid = Utils.buildAnisotropic2DBooleanArray(newSide);
 		boolean changed = false;
-		int currentValue, greaterXNeighborValue;
 		int[] smallerXSlice = null, currentXSlice = sourceGrid[0], greaterXSlice = sourceGrid[1];
 		int[] newSmallerXSlice = null, newCurrentXSlice = new int[1], newGreaterXSlice = new int[2];// build new grid progressively to save memory
 		boolean[] newCurrentXSliceCompliance = grid[0]; 
@@ -108,8 +107,8 @@ public class IntAetherTopplingAlternationCompliance2D extends IsotropicSquareBoo
 		newSourceGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
 		boolean itsCurrentPositionsTurnToTopple = itsEvenPositionsTurnToTopple;
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		int currentValue = currentXSlice[0];
+		int greaterXNeighborValue = greaterXSlice[0];
 		boolean toppled = false;
 		if (greaterXNeighborValue < currentValue) {
 			int toShare = currentValue - greaterXNeighborValue;
@@ -1291,7 +1290,7 @@ public class IntAetherTopplingAlternationCompliance2D extends IsotropicSquareBoo
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1315,7 +1314,7 @@ public class IntAetherTopplingAlternationCompliance2D extends IsotropicSquareBoo
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue + "/toppling_alternation_compliance";
 	}
 

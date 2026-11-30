@@ -39,9 +39,8 @@ public interface Model {
 	int getGridDimension();
 	
 	/**
-	 * <p>Returns the label of the given axis.</p>
-	 * <p>This method can be called on model cross sections to keep track of the original axes.</p>
-	 * <p>It is not defined to call this method with an axis out of the [0, ({@link #getGridDimension()} - 1)] range.</p>
+	 * <p>Returns the label of the given axis. This method can be called on model cross sections to keep track of the original axes.
+	 * It is not defined to call this method with an {@code axis} outside the [0, ({@link #getGridDimension()} - 1)] range.</p>
 	 * 
 	 * @param axis the index of the axis whose label is requested.
 	 * @return the label
@@ -51,8 +50,8 @@ public interface Model {
 	}
 	
 	/**
-	 * <p>Returns the max coordinate of the region on the given axis.</p>
-	 * <p>It is not defined to call this method with an axis out of the [0, ({@link #getGridDimension()} - 1)] range.</p>
+	 * <p>Returns the max coordinate of the region on the given axis.
+	 * It is not defined to call this method with an {@code axis} outside the [0, ({@link #getGridDimension()} - 1)] range.</p>
 	 * 
 	 * @param axis the index of the axis on which the max coordinate is requested.
 	 * @return the max coordinate
@@ -60,23 +59,37 @@ public interface Model {
 	int getMaxCoordinate(int axis);
 	
 	/**
-	 * <p>Returns the local max coordinate of the region on the given axis at the given coordinates.</p>
-	 * <p>The coordinate of the axis whose bound is being requested is ignored.</p>
-	 * <p>{@link null} coordinate values can be used to indicate no restriction on one or more axes.</p>
-	 * <p>It is not defined to call this method with a {@link PartialCoordinates} object with {@link PartialCoordinates#getCount()} different from {@link #getGridDimension()}.
-	 * <p>It is also not defined to call this method on a set of coordinates outside the bounds of the region.</p>
-	 * <p>These bounds are obtained by first calling the {@link #getMaxCoordinate(int axis)} and {@link #getMinCoordinate(int axis)} to get the global bounds on one axis. 
+	 * <p>Returns the local max coordinate of the region on the given axis at the given coordinates.
+	 * The coordinate of the axis whose bound is being requested is ignored.
+	 * {@link null} coordinate values can be used to indicate no restriction on one or more axes.</p>
+	 * 
+	 * <p>It is not defined to call this method with either an {@code axis} outside the range {@code [0, (}{@link #getGridDimension()}{@code - 1)]} or {@code null} {@code coordinates} or {@code coordinates} with a {@link PartialCoordinates#getCount()} different from this model's {@link #getGridDimension()}.
+	 * It is also not defined to call this method with a set of coordinates outside the bounds of the region.
+	 * These bounds are obtained by first calling the {@link #getMaxCoordinate(int axis)} and {@link #getMinCoordinate(int axis)} to get the global bounds on one axis. 
 	 * And progressively narrowing down the coordinates by calling {@link #getMaxCoordinate(int axis, PartialCoordinates coordinates)} 
 	 * and {@link #getMinCoordinate(int axis, PartialCoordinates coordinates)} adding one extra coordinate value in every call. 
-	 * This extra coordinate being within the bounds obtained in the previous calls.</p>
-	 * <p>For example, consider a region in a 3D grid, assuming <strong>x</strong>, <strong>y</strong> and <strong>z</strong> to be the axis 0, 1 and 2 respectively:</p>
+	 * This extra coordinate being within the bounds obtained in previous calls.</p>
+	 * 
+	 * <p>For example, consider a region in a 3D grid, assuming <strong>{@code x}</strong>, <strong>{@code y}</strong> and <strong>{@code z}</strong> to be the axis {@code 0}, {@code 1} and {@code 2} respectively:</p>
 	 * <ol>
-	 * <li>Get the global bounds of the region on the <strong>z</strong> axis: getMaxCoordinate(2) getMinCoordinate(2) (1 <= z <= 5)</li>
-	 * <li>Using the global <strong>z</strong> bounds, get the local <strong>y</strong> bounds where <strong>z</strong> = 3:
-	 * getMaxCoordinate(1, new PartialCoordinates(null, null, 3)) getMinCoordinate(1, new PartialCoordinates(null, null, 3)) (10 <= y <= 12)</li>
-	 * <li>Using both the global <strong>z</strong> bounds and the local <strong>y</strong> bounds obtained, 
-	 * get the local <strong>x</strong> bounds where <strong>z</strong> = 3 and <strong>y</strong> = 11:
-	 * getMaxCoordinate(0, new PartialCoordinates(null, 11, 3)) getMinCoordinate(0, new PartialCoordinates(null, 11, 3))</li>
+	 * <li>Get the global bounds of the region on the <strong>{@code z}</strong> axis:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(2) = 5}</li>
+	 * <li>{@code getMinCoordinate(2) = 1}</li>
+	 * </ul>
+	 * Result: {@code 1 <= z <= 5}</li>
+	 * <li>Using the global <strong>{@code z}</strong> bounds, get the local <strong>{@code y}</strong> bounds where <strong>{@code z}</strong> = 3:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(1, new PartialCoordinates(null, null, 3)) = 12}</li>
+	 * <li>{@code getMinCoordinate(1, new PartialCoordinates(null, null, 3)) = 10}</li>
+	 * </ul>
+	 * Result: {@code 10 <= localY <= 12}</li>
+	 * <li>Using both the global <strong>{@code z}</strong> bounds and the local <strong>{@code y}</strong> bounds obtained, 
+	 * get the local <strong>{@code x}</strong> bounds where <strong>{@code z}</strong> = 3 and <strong>{@code y}</strong> = 11:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(0, new PartialCoordinates(null, 11, 3))}</li>
+	 * <li>{@code getMinCoordinate(0, new PartialCoordinates(null, 11, 3))}</li>
+	 * </ul></li>
 	 * </ol>
 	 * 
 	 * @param axis the index of the axis on which the max coordinate is requested.
@@ -88,8 +101,8 @@ public interface Model {
 	}
 	
 	/**
-	 * <p>Returns the min coordinate of the region on the given axis.</p>
-	 * <p>It is not defined to call this method with an axis out of the [0, ({@link #getGridDimension()} - 1)] range.</p>
+	 * <p>Returns the min coordinate of the region on the given axis.
+	 * It is not defined to call this method with an {@code axis} outside the [0, ({@link #getGridDimension()} - 1)] range.</p>
 	 * 
 	 * @param axis the index of the axis on which the min coordinate is requested.
 	 * @return the min coordinate
@@ -97,23 +110,37 @@ public interface Model {
 	int getMinCoordinate(int axis);
 	
 	/**
-	 * <p>Returns the local min coordinate of the region on the given axis at the given coordinates.</p>
-	 * <p>The coordinate of the axis whose bound is being requested is ignored.</p>
-	 * <p>{@link null} coordinate values can be used to indicate no restriction on one or more axes.</p>
-	 * <p>It is not defined to call this method with a {@link PartialCoordinates} object with {@link PartialCoordinates#getCount()} different from {@link #getGridDimension()}.
-	 * <p>It is also not defined to call this method on a set of coordinates outside the bounds of the region.</p>
-	 * <p>These bounds are obtained by first calling the {@link #getMaxCoordinate(int axis)} and {@link #getMinCoordinate(int axis)} to get the global bounds on one axis. 
+	 * <p>Returns the local min coordinate of the region on the given axis at the given coordinates.
+	 * The coordinate of the axis whose bound is being requested is ignored.
+	 * {@link null} coordinate values can be used to indicate no restriction on one or more axes.</p>
+	 * 
+	 * <p>It is not defined to call this method with either an {@code axis} outside the range {@code [0, (}{@link #getGridDimension()}{@code - 1)]} or {@code null} {@code coordinates} or {@code coordinates} with a {@link PartialCoordinates#getCount()} different from this model's {@link #getGridDimension()}.
+	 * It is also not defined to call this method with a set of coordinates outside the bounds of the region.
+	 * These bounds are obtained by first calling the {@link #getMaxCoordinate(int axis)} and {@link #getMinCoordinate(int axis)} to get the global bounds on one axis. 
 	 * And progressively narrowing down the coordinates by calling {@link #getMaxCoordinate(int axis, PartialCoordinates coordinates)} 
 	 * and {@link #getMinCoordinate(int axis, PartialCoordinates coordinates)} adding one extra coordinate value in every call. 
-	 * This extra coordinate being within the bounds obtained in the previous calls.</p>
-	 * <p>For example, consider a region in a 3D grid, assuming <strong>x</strong>, <strong>y</strong> and <strong>z</strong> to be the axis 0, 1 and 2 respectively:</p>
+	 * This extra coordinate being within the bounds obtained in previous calls.</p>
+	 * 
+	 * <p>For example, consider a region in a 3D grid, assuming <strong>{@code x}</strong>, <strong>{@code y}</strong> and <strong>{@code z}</strong> to be the axis {@code 0}, {@code 1} and {@code 2} respectively:</p>
 	 * <ol>
-	 * <li>Get the global bounds of the region on the <strong>z</strong> axis: getMaxCoordinate(2) getMinCoordinate(2) (1 <= z <= 5)</li>
-	 * <li>Using the global <strong>z</strong> bounds, get the local <strong>y</strong> bounds where <strong>z</strong> = 3:
-	 * getMaxCoordinate(1, new PartialCoordinates(null, null, 3)) getMinCoordinate(1, new PartialCoordinates(null, null, 3)) (10 <= y <= 12)</li>
-	 * <li>Using both the global <strong>z</strong> bounds and the local <strong>y</strong> bounds obtained, 
-	 * get the local <strong>x</strong> bounds where <strong>z</strong> = 3 and <strong>y</strong> = 11:
-	 * getMaxCoordinate(0, new PartialCoordinates(null, 11, 3)) getMinCoordinate(0, new PartialCoordinates(null, 11, 3))</li>
+	 * <li>Get the global bounds of the region on the <strong>{@code z}</strong> axis:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(2) = 5}</li>
+	 * <li>{@code getMinCoordinate(2) = 1}</li>
+	 * </ul>
+	 * Result: {@code 1 <= z <= 5}</li>
+	 * <li>Using the global <strong>{@code z}</strong> bounds, get the local <strong>{@code y}</strong> bounds where <strong>{@code z}</strong> = 3:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(1, new PartialCoordinates(null, null, 3)) = 12}</li>
+	 * <li>{@code getMinCoordinate(1, new PartialCoordinates(null, null, 3)) = 10}</li>
+	 * </ul>
+	 * Result: {@code 10 <= localY <= 12}</li>
+	 * <li>Using both the global <strong>{@code z}</strong> bounds and the local <strong>{@code y}</strong> bounds obtained, 
+	 * get the local <strong>{@code x}</strong> bounds where <strong>{@code z}</strong> = 3 and <strong>{@code y}</strong> = 11:
+	 * <ul>
+	 * <li>{@code getMaxCoordinate(0, new PartialCoordinates(null, 11, 3))}</li>
+	 * <li>{@code getMinCoordinate(0, new PartialCoordinates(null, 11, 3))}</li>
+	 * </ul></li>
 	 * </ol>
 	 * 
 	 * @param axis the index of the axis on which the min coordinate is requested.
@@ -406,7 +433,8 @@ public interface Model {
 	}
 	
 	/**
-	 * Returns a decorated {@link Model} with the passed bounds.
+	 * <p>Returns a decorated {@link Model} with the passed bounds.
+	 * It is not defined to call this method with coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param minCoordinates
 	 * @param maxCoordinates
@@ -416,6 +444,17 @@ public interface Model {
 		return new SubModel<Model>(this, minCoordinates, maxCoordinates);
 	}
 	
+	/**
+	 * <p>Returns a decorated {@link Model} with one fewer dimension that the current one consisting of the current model's coordinates where the {@code axis = coordinate}.
+	 * It is important to note that the numeric indexes of the axes in the returned cross section are independent from those of the axes in the original model (e.g. the cross section's 0 axis might not correspond to the original model's 0 axis). Only their labels are preserved (see {@link #getAxisLabel(int axis)}).</p><!-- TODO elaborate-->
+	 * 
+	 * <p>It is not defined to call this method with an {@code axis} outside the [0, ({@link #getGridDimension()} - 1)] range.
+	 * It is also not defined to call this method with a {@code coordinate} outside the [{@link #getMinCoordinate(axis)}, {@link #getMaxCoordinate(axis)}] range.</p>
+	 * 
+	 * @param axis
+	 * @param coordinate
+	 * @return a {@link Model} decorating the current one
+	 */
 	default Model crossSection(int axis, int coordinate) {
 		return new ModelCrossSection<Model>(this, axis, coordinate);
 	}
@@ -431,6 +470,19 @@ public interface Model {
 		return result;
 	}
 	
+	/**
+	 * <p>Returns a {@link Model} with one fewer dimension consisting of the current model's coordinates where the {@code secondAxis} coordinate is either equal to the {@code firstAxis} coordinate (if the {@code positiveSlope} is {@code true}) or its additive inverse (if the {@code positiveSlope} is {@code false}), plus an {@code offset}.
+	 * It is important to note that the numeric indexes of the axes in the returned cross section are independent from those of the axes in the original model (e.g. the cross section's 0 axis might not correspond to the original model's 0 axis). Only their labels are preserved (see {@link #getAxisLabel(int axis)}).</p><!-- TODO elaborate-->
+	 * 
+	 * <p>It is not defined to call this method with axes outside the [0, ({@link #getGridDimension()} - 1)] range.
+	 * It is also not defined to call this method with a {@code firstAxis} equal to the {@code secondAxis}.</p>
+	 * 
+	 * @param firstAxis
+	 * @param secondAxis
+	 * @param positiveSlope
+	 * @param offset
+	 * @return a {@link Model} decorating the current one
+	 */
 	default Model diagonalCrossSection(int firstAxis, int secondAxis, boolean positiveSlope, int offset) {
 		return new ModelDiagonalCrossSection<Model>(this, firstAxis, secondAxis, positiveSlope, offset);
 	}

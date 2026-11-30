@@ -21,7 +21,7 @@ import cellularautomata.model.IsotropicHypercubicLongModelAsymmetricSection;
 public interface IsotropicHypercubicLongModelAsymmetricSection5D extends LongModel5D, IsotropicHypercubicModelAsymmetricSection5D, IsotropicHypercubicLongModelAsymmetricSection {
 
 	@Override
-	default LongModel5D wholeGrid() {
+	default LongModel5D wholeIsotropicModel() {
 		return new IsotropicHypercubicLongModel5D(this);
 	}
 }

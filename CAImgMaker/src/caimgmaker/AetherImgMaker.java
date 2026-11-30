@@ -37,68 +37,69 @@ import caimgmaker.colormap.HueMapper;
 import cellularautomata.PartialCoordinates;
 import cellularautomata.Utils;
 import cellularautomata.model.IntModel;
-import cellularautomata.model.Model;
+import cellularautomata.model.IsotropicHypercubicModel;
 import cellularautomata.model.IsotropicHypercubicModelAsymmetricSection;
+import cellularautomata.model.Model;
 import cellularautomata.model2d.BooleanModel2D;
-import cellularautomata.model2d.CustomIsotropicBooleanArrayModel2D2StepsDelta;
-import cellularautomata.model2d.CustomIsotropicBooleanArrayModel2DDelta;
-import cellularautomata.model2d.CustomIsotropicIntArrayModel2D2StepsDelta;
-import cellularautomata.model2d.CustomIsotropicIntArrayModel2DDelta;
-import cellularautomata.model2d.CustomIsotropicLongArrayModel2D2StepsDelta;
-import cellularautomata.model2d.CustomIsotropicLongArrayModel2DDelta;
-import cellularautomata.model2d.CustomIsotropicNumericArrayModel2D2StepsDelta;
-import cellularautomata.model2d.CustomIsotropicNumericArrayModel2DDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicBooleanArrayModel2D2StepsDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicBooleanArrayModel2DDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicIntArrayModel2D2StepsDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicIntArrayModel2DDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicLongArrayModel2D2StepsDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicLongArrayModel2DDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicNumericArrayModel2D2StepsDelta;
+import cellularautomata.model2d.CustomCenteredIsotropicNumericArrayModel2DDelta;
 import cellularautomata.model2d.IntModel2D;
 import cellularautomata.model2d.IntModelAs2D;
-import cellularautomata.model2d.IsotropicSquareBooleanArrayModelAsymmetricSection;
-import cellularautomata.model2d.IsotropicSquareIntArrayModelAsymmetricSection;
-import cellularautomata.model2d.IsotropicSquareLongArrayModelAsymmetricSection;
-import cellularautomata.model2d.IsotropicSquareNumericArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareIntArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareLongArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareNumericArrayModelAsymmetricSection;
 import cellularautomata.model2d.LongModel2D;
 import cellularautomata.model2d.NumericModel2D;
 import cellularautomata.model3d.BooleanModel3D;
-import cellularautomata.model3d.CustomIsotropicBooleanArrayModel3D2StepsDelta;
-import cellularautomata.model3d.CustomIsotropicBooleanArrayModel3DDelta;
-import cellularautomata.model3d.CustomIsotropicIntArrayModel3D2StepsDelta;
-import cellularautomata.model3d.CustomIsotropicIntArrayModel3DDelta;
-import cellularautomata.model3d.CustomIsotropicLongArrayModel3D2StepsDelta;
-import cellularautomata.model3d.CustomIsotropicLongArrayModel3DDelta;
-import cellularautomata.model3d.CustomIsotropicNumericArrayModel3D2StepsDelta;
-import cellularautomata.model3d.CustomIsotropicNumericArrayModel3DDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicBooleanArrayModel3D2StepsDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicBooleanArrayModel3DDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicIntArrayModel3D2StepsDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicIntArrayModel3DDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicLongArrayModel3D2StepsDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicLongArrayModel3DDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicNumericArrayModel3D2StepsDelta;
+import cellularautomata.model3d.CustomCenteredIsotropicNumericArrayModel3DDelta;
 import cellularautomata.model3d.IntModel3D;
 import cellularautomata.model3d.IntModelAs3D;
-import cellularautomata.model3d.IsotropicCubicBooleanArrayModelAsymmetricSection;
-import cellularautomata.model3d.IsotropicCubicIntArrayModelAsymmetricSection;
-import cellularautomata.model3d.IsotropicCubicLongArrayModelAsymmetricSection;
-import cellularautomata.model3d.IsotropicCubicNumericArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicBooleanArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicIntArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicLongArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicNumericArrayModelAsymmetricSection;
 import cellularautomata.model3d.LongModel3D;
 import cellularautomata.model3d.Model3D;
 import cellularautomata.model3d.ModelAs3D;
 import cellularautomata.model3d.NumericModel3D;
-import cellularautomata.model4d.CustomIsotropicBooleanArrayModel4D2StepsDelta;
-import cellularautomata.model4d.CustomIsotropicBooleanArrayModel4DDelta;
-import cellularautomata.model4d.CustomIsotropicIntArrayModel4D2StepsDelta;
-import cellularautomata.model4d.CustomIsotropicIntArrayModel4DDelta;
-import cellularautomata.model4d.CustomIsotropicLongArrayModel4D2StepsDelta;
-import cellularautomata.model4d.CustomIsotropicLongArrayModel4DDelta;
-import cellularautomata.model4d.CustomIsotropicNumericArrayModel4D2StepsDelta;
-import cellularautomata.model4d.CustomIsotropicNumericArrayModel4DDelta;
-import cellularautomata.model4d.IsotropicHypercubicBooleanArrayModelAsymmetricSection4D;
-import cellularautomata.model4d.IsotropicHypercubicIntArrayModelAsymmetricSection4D;
-import cellularautomata.model4d.IsotropicHypercubicLongArrayModelAsymmetricSection4D;
-import cellularautomata.model4d.IsotropicHypercubicNumericArrayModelAsymmetricSection4D;
-import cellularautomata.model5d.CustomIsotropicBooleanArrayModel5D2StepsDelta;
-import cellularautomata.model5d.CustomIsotropicBooleanArrayModel5DDelta;
-import cellularautomata.model5d.CustomIsotropicIntArrayModel5D2StepsDelta;
-import cellularautomata.model5d.CustomIsotropicIntArrayModel5DDelta;
-import cellularautomata.model5d.CustomIsotropicLongArrayModel5D2StepsDelta;
-import cellularautomata.model5d.CustomIsotropicLongArrayModel5DDelta;
-import cellularautomata.model5d.CustomIsotropicNumericArrayModel5D2StepsDelta;
-import cellularautomata.model5d.CustomIsotropicNumericArrayModel5DDelta;
-import cellularautomata.model5d.IsotropicHypercubicBooleanArrayModelAsymmetricSection5D;
-import cellularautomata.model5d.IsotropicHypercubicIntArrayModelAsymmetricSection5D;
-import cellularautomata.model5d.IsotropicHypercubicLongArrayModelAsymmetricSection5D;
-import cellularautomata.model5d.IsotropicHypercubicNumericArrayModelAsymmetricSection5D;
+import cellularautomata.model4d.CustomCenteredIsotropicBooleanArrayModel4D2StepsDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicBooleanArrayModel4DDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicIntArrayModel4D2StepsDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicIntArrayModel4DDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicLongArrayModel4D2StepsDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicLongArrayModel4DDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicNumericArrayModel4D2StepsDelta;
+import cellularautomata.model4d.CustomCenteredIsotropicNumericArrayModel4DDelta;
+import cellularautomata.model4d.CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicIntArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D;
+import cellularautomata.model5d.CustomCenteredIsotropicBooleanArrayModel5D2StepsDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicBooleanArrayModel5DDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicIntArrayModel5D2StepsDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicIntArrayModel5DDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicLongArrayModel5D2StepsDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicLongArrayModel5DDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicNumericArrayModel5D2StepsDelta;
+import cellularautomata.model5d.CustomCenteredIsotropicNumericArrayModel5DDelta;
+import cellularautomata.model5d.CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicLongArrayModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection5D;
 import cellularautomata.numbers.BigInt;
 
 public class AetherImgMaker {
@@ -307,9 +308,11 @@ public class AetherImgMaker {
 				int minZ = model3d.getMinZ();
 				if (args.zScanInitialIndex == null) {
 					args.zScanInitialIndex = maxZ;
-				}
-				int crossSectionZ = 0;
-				if (crossSectionZ > maxZ || crossSectionZ < minZ) {
+				}				
+				int crossSectionZ;
+				if (model instanceof IsotropicHypercubicModelAsymmetricSection) {
+					crossSectionZ = minZ; 
+				} else {
 					crossSectionZ = minZ + (maxZ - minZ + 1)/2;
 				}
 				int[] scanCoords = new int[] { args.xScanInitialIndex, args.yScanInitialIndex, args.zScanInitialIndex};
@@ -417,47 +420,47 @@ public class AetherImgMaker {
 				int dimension = model.getGridDimension();
 				switch (dimension) {
 					case 2:
-						if (model instanceof IsotropicSquareBooleanArrayModelAsymmetricSection) {
-							result = new CustomIsotropicBooleanArrayModel2DDelta((IsotropicSquareBooleanArrayModelAsymmetricSection)model);			
-						} else if (model instanceof IsotropicSquareIntArrayModelAsymmetricSection) {
-							result = new CustomIsotropicIntArrayModel2DDelta((IsotropicSquareIntArrayModelAsymmetricSection)model);			
-						} else if (model instanceof IsotropicSquareLongArrayModelAsymmetricSection) {
-							result = new CustomIsotropicLongArrayModel2DDelta((IsotropicSquareLongArrayModelAsymmetricSection)model);
-						} else if (model instanceof IsotropicSquareNumericArrayModelAsymmetricSection) {
-							result = new CustomIsotropicNumericArrayModel2DDelta<BigInt>((IsotropicSquareNumericArrayModelAsymmetricSection<BigInt>)model);
+						if (model instanceof CenteredIsotropicSquareBooleanArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicBooleanArrayModel2DDelta((CenteredIsotropicSquareBooleanArrayModelAsymmetricSection)model);			
+						} else if (model instanceof CenteredIsotropicSquareIntArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicIntArrayModel2DDelta((CenteredIsotropicSquareIntArrayModelAsymmetricSection)model);			
+						} else if (model instanceof CenteredIsotropicSquareLongArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicLongArrayModel2DDelta((CenteredIsotropicSquareLongArrayModelAsymmetricSection)model);
+						} else if (model instanceof CenteredIsotropicSquareNumericArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicNumericArrayModel2DDelta<BigInt>((CenteredIsotropicSquareNumericArrayModelAsymmetricSection<BigInt>)model);
 						}
 						break;
 					case 3:
-						if (model instanceof IsotropicCubicBooleanArrayModelAsymmetricSection) {
-							result = new CustomIsotropicBooleanArrayModel3DDelta((IsotropicCubicBooleanArrayModelAsymmetricSection)model);
-						} else if (model instanceof IsotropicCubicIntArrayModelAsymmetricSection) {
-							result = new CustomIsotropicIntArrayModel3DDelta((IsotropicCubicIntArrayModelAsymmetricSection)model);
-						} else if (model instanceof IsotropicCubicLongArrayModelAsymmetricSection) {
-							result = new CustomIsotropicLongArrayModel3DDelta((IsotropicCubicLongArrayModelAsymmetricSection)model);
-						} else if (model instanceof IsotropicCubicNumericArrayModelAsymmetricSection) {
-							result = new CustomIsotropicNumericArrayModel3DDelta<BigInt>((IsotropicCubicNumericArrayModelAsymmetricSection<BigInt>)model);
+						if (model instanceof CenteredIsotropicCubicBooleanArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicBooleanArrayModel3DDelta((CenteredIsotropicCubicBooleanArrayModelAsymmetricSection)model);
+						} else if (model instanceof CenteredIsotropicCubicIntArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicIntArrayModel3DDelta((CenteredIsotropicCubicIntArrayModelAsymmetricSection)model);
+						} else if (model instanceof CenteredIsotropicCubicLongArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicLongArrayModel3DDelta((CenteredIsotropicCubicLongArrayModelAsymmetricSection)model);
+						} else if (model instanceof CenteredIsotropicCubicNumericArrayModelAsymmetricSection) {
+							result = new CustomCenteredIsotropicNumericArrayModel3DDelta<BigInt>((CenteredIsotropicCubicNumericArrayModelAsymmetricSection<BigInt>)model);
 						}
 						break;		
 					case 4:
-						if (model instanceof IsotropicHypercubicBooleanArrayModelAsymmetricSection4D) {
-							result = new CustomIsotropicBooleanArrayModel4DDelta((IsotropicHypercubicBooleanArrayModelAsymmetricSection4D)model);
-						} else if (model instanceof IsotropicHypercubicIntArrayModelAsymmetricSection4D) {
-							result = new CustomIsotropicIntArrayModel4DDelta((IsotropicHypercubicIntArrayModelAsymmetricSection4D)model);
-						} else if (model instanceof IsotropicHypercubicLongArrayModelAsymmetricSection4D) {
-							result = new CustomIsotropicLongArrayModel4DDelta((IsotropicHypercubicLongArrayModelAsymmetricSection4D)model);
-						} else if (model instanceof IsotropicHypercubicNumericArrayModelAsymmetricSection4D) {
-							result = new CustomIsotropicNumericArrayModel4DDelta<BigInt>((IsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt>)model);
+						if (model instanceof CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D) {
+							result = new CustomCenteredIsotropicBooleanArrayModel4DDelta((CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicIntArrayModelAsymmetricSection4D) {
+							result = new CustomCenteredIsotropicIntArrayModel4DDelta((CenteredIsotropicHypercubicIntArrayModelAsymmetricSection4D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D) {
+							result = new CustomCenteredIsotropicLongArrayModel4DDelta((CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D) {
+							result = new CustomCenteredIsotropicNumericArrayModel4DDelta<BigInt>((CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt>)model);
 						}
 						break;			
 					case 5:
-						if (model instanceof IsotropicHypercubicBooleanArrayModelAsymmetricSection5D) {
-							result = new CustomIsotropicBooleanArrayModel5DDelta((IsotropicHypercubicBooleanArrayModelAsymmetricSection5D)model);
-						} else if (model instanceof IsotropicHypercubicIntArrayModelAsymmetricSection5D) {
-							result = new CustomIsotropicIntArrayModel5DDelta((IsotropicHypercubicIntArrayModelAsymmetricSection5D)model);
-						} else if (model instanceof IsotropicHypercubicLongArrayModelAsymmetricSection5D) {
-							result = new CustomIsotropicLongArrayModel5DDelta((IsotropicHypercubicLongArrayModelAsymmetricSection5D)model);
-						} else if (model instanceof IsotropicHypercubicNumericArrayModelAsymmetricSection5D) {
-							result = new CustomIsotropicNumericArrayModel5DDelta<BigInt>((IsotropicHypercubicNumericArrayModelAsymmetricSection5D<BigInt>)model);
+						if (model instanceof CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D) {
+							result = new CustomCenteredIsotropicBooleanArrayModel5DDelta((CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D) {
+							result = new CustomCenteredIsotropicIntArrayModel5DDelta((CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicLongArrayModelAsymmetricSection5D) {
+							result = new CustomCenteredIsotropicLongArrayModel5DDelta((CenteredIsotropicHypercubicLongArrayModelAsymmetricSection5D)model);
+						} else if (model instanceof CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection5D) {
+							result = new CustomCenteredIsotropicNumericArrayModel5DDelta<BigInt>((CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection5D<BigInt>)model);
 						}
 						break;				
 				}
@@ -469,47 +472,47 @@ public class AetherImgMaker {
 			int dimension = model.getGridDimension();
 			switch (dimension) {
 				case 2:
-					if (model instanceof IsotropicSquareBooleanArrayModelAsymmetricSection) {
-						result = new CustomIsotropicBooleanArrayModel2D2StepsDelta((IsotropicSquareBooleanArrayModelAsymmetricSection)model);			
-					} else if (model instanceof IsotropicSquareIntArrayModelAsymmetricSection) {
-						result = new CustomIsotropicIntArrayModel2D2StepsDelta((IsotropicSquareIntArrayModelAsymmetricSection)model);			
-					} else if (model instanceof IsotropicSquareLongArrayModelAsymmetricSection) {
-						result = new CustomIsotropicLongArrayModel2D2StepsDelta((IsotropicSquareLongArrayModelAsymmetricSection)model);
-					} else if (model instanceof IsotropicSquareNumericArrayModelAsymmetricSection) {
-						result = new CustomIsotropicNumericArrayModel2D2StepsDelta<BigInt>((IsotropicSquareNumericArrayModelAsymmetricSection<BigInt>)model);
+					if (model instanceof CenteredIsotropicSquareBooleanArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicBooleanArrayModel2D2StepsDelta((CenteredIsotropicSquareBooleanArrayModelAsymmetricSection)model);			
+					} else if (model instanceof CenteredIsotropicSquareIntArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicIntArrayModel2D2StepsDelta((CenteredIsotropicSquareIntArrayModelAsymmetricSection)model);			
+					} else if (model instanceof CenteredIsotropicSquareLongArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicLongArrayModel2D2StepsDelta((CenteredIsotropicSquareLongArrayModelAsymmetricSection)model);
+					} else if (model instanceof CenteredIsotropicSquareNumericArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicNumericArrayModel2D2StepsDelta<BigInt>((CenteredIsotropicSquareNumericArrayModelAsymmetricSection<BigInt>)model);
 					}
 					break;
 				case 3:
-					if (model instanceof IsotropicCubicBooleanArrayModelAsymmetricSection) {
-						result = new CustomIsotropicBooleanArrayModel3D2StepsDelta((IsotropicCubicBooleanArrayModelAsymmetricSection)model);
-					} else if (model instanceof IsotropicCubicIntArrayModelAsymmetricSection) {
-						result = new CustomIsotropicIntArrayModel3D2StepsDelta((IsotropicCubicIntArrayModelAsymmetricSection)model);
-					} else if (model instanceof IsotropicCubicLongArrayModelAsymmetricSection) {
-						result = new CustomIsotropicLongArrayModel3D2StepsDelta((IsotropicCubicLongArrayModelAsymmetricSection)model);
-					} else if (model instanceof IsotropicCubicNumericArrayModelAsymmetricSection) {
-						result = new CustomIsotropicNumericArrayModel3D2StepsDelta<BigInt>((IsotropicCubicNumericArrayModelAsymmetricSection<BigInt>)model);
+					if (model instanceof CenteredIsotropicCubicBooleanArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicBooleanArrayModel3D2StepsDelta((CenteredIsotropicCubicBooleanArrayModelAsymmetricSection)model);
+					} else if (model instanceof CenteredIsotropicCubicIntArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicIntArrayModel3D2StepsDelta((CenteredIsotropicCubicIntArrayModelAsymmetricSection)model);
+					} else if (model instanceof CenteredIsotropicCubicLongArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicLongArrayModel3D2StepsDelta((CenteredIsotropicCubicLongArrayModelAsymmetricSection)model);
+					} else if (model instanceof CenteredIsotropicCubicNumericArrayModelAsymmetricSection) {
+						result = new CustomCenteredIsotropicNumericArrayModel3D2StepsDelta<BigInt>((CenteredIsotropicCubicNumericArrayModelAsymmetricSection<BigInt>)model);
 					}
 					break;		
 				case 4:
-					if (model instanceof IsotropicHypercubicBooleanArrayModelAsymmetricSection4D) {
-						result = new CustomIsotropicBooleanArrayModel4D2StepsDelta((IsotropicHypercubicBooleanArrayModelAsymmetricSection4D)model);
-					} else if (model instanceof IsotropicHypercubicIntArrayModelAsymmetricSection4D) {
-						result = new CustomIsotropicIntArrayModel4D2StepsDelta((IsotropicHypercubicIntArrayModelAsymmetricSection4D)model);
-					} else if (model instanceof IsotropicHypercubicLongArrayModelAsymmetricSection4D) {
-						result = new CustomIsotropicLongArrayModel4D2StepsDelta((IsotropicHypercubicLongArrayModelAsymmetricSection4D)model);
-					} else if (model instanceof IsotropicHypercubicNumericArrayModelAsymmetricSection4D) {
-						result = new CustomIsotropicNumericArrayModel4D2StepsDelta<BigInt>((IsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt>)model);
+					if (model instanceof CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D) {
+						result = new CustomCenteredIsotropicBooleanArrayModel4D2StepsDelta((CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicIntArrayModelAsymmetricSection4D) {
+						result = new CustomCenteredIsotropicIntArrayModel4D2StepsDelta((CenteredIsotropicHypercubicIntArrayModelAsymmetricSection4D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D) {
+						result = new CustomCenteredIsotropicLongArrayModel4D2StepsDelta((CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D) {
+						result = new CustomCenteredIsotropicNumericArrayModel4D2StepsDelta<BigInt>((CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection4D<BigInt>)model);
 					}
 					break;			
 				case 5:
-					if (model instanceof IsotropicHypercubicBooleanArrayModelAsymmetricSection5D) {
-						result = new CustomIsotropicBooleanArrayModel5D2StepsDelta((IsotropicHypercubicBooleanArrayModelAsymmetricSection5D)model);
-					} else if (model instanceof IsotropicHypercubicIntArrayModelAsymmetricSection5D) {
-						result = new CustomIsotropicIntArrayModel5D2StepsDelta((IsotropicHypercubicIntArrayModelAsymmetricSection5D)model);
-					} else if (model instanceof IsotropicHypercubicLongArrayModelAsymmetricSection5D) {
-						result = new CustomIsotropicLongArrayModel5D2StepsDelta((IsotropicHypercubicLongArrayModelAsymmetricSection5D)model);
-					} else if (model instanceof IsotropicHypercubicNumericArrayModelAsymmetricSection5D) {
-						result = new CustomIsotropicNumericArrayModel5D2StepsDelta<BigInt>((IsotropicHypercubicNumericArrayModelAsymmetricSection5D<BigInt>)model);
+					if (model instanceof CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D) {
+						result = new CustomCenteredIsotropicBooleanArrayModel5D2StepsDelta((CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D) {
+						result = new CustomCenteredIsotropicIntArrayModel5D2StepsDelta((CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicLongArrayModelAsymmetricSection5D) {
+						result = new CustomCenteredIsotropicLongArrayModel5D2StepsDelta((CenteredIsotropicHypercubicLongArrayModelAsymmetricSection5D)model);
+					} else if (model instanceof CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection5D) {
+						result = new CustomCenteredIsotropicNumericArrayModel5D2StepsDelta<BigInt>((CenteredIsotropicHypercubicNumericArrayModelAsymmetricSection5D<BigInt>)model);
 					}
 					break;				
 				}
@@ -522,10 +525,11 @@ public class AetherImgMaker {
 		return result;
 	}
 
+	@SuppressWarnings("rawtypes")
 	private static Model getModelSection(Model model, Args args) {
 		//asymmetric section
-		if (!args.asymmetric && model instanceof IsotropicHypercubicModelAsymmetricSection) {
-			model = ((IsotropicHypercubicModelAsymmetricSection)model).wholeGrid();
+		if (args.asymmetric && model instanceof IsotropicHypercubicModel) {
+			model = ((IsotropicHypercubicModel)model).asymmetricSection();
 		}
 		CoordinateFilters filters = args.coordinateFilters;
 		if (filters != null) {
@@ -677,6 +681,9 @@ public class AetherImgMaker {
 				default:
 					System.out.printf(messages.getString("model-not-recognized-format"), args.model);
 			}
+		}
+		if (model instanceof IsotropicHypercubicModelAsymmetricSection) {
+			model = ((IsotropicHypercubicModelAsymmetricSection) model).wholeIsotropicModel();//I do this so that the path used by default (for backups, etc.) doesn't contain the asymmetric_section subfolder
 		}
 		return model;
 	}

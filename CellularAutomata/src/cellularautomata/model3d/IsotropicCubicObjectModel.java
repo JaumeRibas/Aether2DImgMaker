@@ -24,32 +24,53 @@ public class IsotropicCubicObjectModel<AsymmetricSection_Type extends IsotropicC
 
 	@Override
 	public Object_Type getFromPosition(int x, int y, int z) throws Exception {	
+		int centerX = asymmetricSection.getMinX();
+		int centerY = asymmetricSection.getMinY();
+		int centerZ = asymmetricSection.getMinZ();
+		x -= centerX;
+		y -= centerY;
+		z -= centerZ;
 		if (x < 0) x = -x;
 		if (y < 0) y = -y;
 		if (z < 0) z = -z;
 		if (x >= y) {
-			if (y >= z) {
-				//x >= y >= z
-				return asymmetricSection.getFromPosition(x, y, z);
-			} else if (x >= z) { 
-				//x >= z > y
-				return asymmetricSection.getFromPosition(x, z, y);
-			} else {
-				//z > x >= y
-				return asymmetricSection.getFromPosition(z, x, y);
+			if (y < z) {
+				if (x >= z) { 
+					//x >= z > y
+					int swp = y;
+					y = z;
+					z = swp;
+				} else {
+					//z > x >= y
+					int swp = y;
+					y = x;
+					x = z;
+					z = swp;
+				}
 			}
 		} else if (y >= z) {
 			if (x >= z) {
 				//y > x >= z
-				return asymmetricSection.getFromPosition(y, x, z);
+				int swp = x;
+				x = y;
+				y = swp;
 			} else {
 				//y >= z > x
-				return asymmetricSection.getFromPosition(y, z, x);
+				int swp = x;
+				x = y;
+				y = z;
+				z = swp;
 			}
 		} else {
 			// z > y > x
-			return asymmetricSection.getFromPosition(z, y, x);
+			int swp = x;
+			x = z;
+			z = swp;
 		}
+		x += centerX;
+		y += centerY;
+		z += centerZ;
+		return asymmetricSection.getFromPosition(x, y, z);
 	}
 
 }

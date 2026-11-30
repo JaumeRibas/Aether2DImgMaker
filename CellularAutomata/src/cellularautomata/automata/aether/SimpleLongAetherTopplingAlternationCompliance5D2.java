@@ -24,9 +24,9 @@ import java.util.List;
 import cellularautomata.Direction;
 import cellularautomata.Utils;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model5d.IsotropicHypercubicBooleanModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicBooleanModelAsymmetricSection5D;
 
-public class SimpleLongAetherTopplingAlternationCompliance5D2 implements IsotropicHypercubicBooleanModelAsymmetricSection5D {	
+public class SimpleLongAetherTopplingAlternationCompliance5D2 implements CenteredIsotropicHypercubicBooleanModelAsymmetricSection5D {	
 
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -2049638230412172401L;
@@ -298,7 +298,7 @@ public class SimpleLongAetherTopplingAlternationCompliance5D2 implements Isotrop
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxV = grid.length - 1;
 		int valuesMaxV;
 		if (boundsReached) {
@@ -329,7 +329,7 @@ public class SimpleLongAetherTopplingAlternationCompliance5D2 implements Isotrop
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/5D/" + initialValue + "/toppling_alternation_compliance";
 	}
 	

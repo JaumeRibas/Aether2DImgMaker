@@ -16,12 +16,13 @@
  */
 package cellularautomata.model5d;
 
+import cellularautomata.Coordinates;
 import cellularautomata.PartialCoordinates;
 import cellularautomata.model.IsotropicHypercubicModelAsymmetricSection;
 
 /**
- * An asymmetric section of an isotropic hypercubic region of a 5D grid with center at the origin of coordinates.
- * The asymmetric section is the one where v >= w >= x >= y >= z >= 0.
+ * An asymmetric section of an isotropic hypercubic region of a 5D grid with a center position.
+ * The asymmetric section is the one where v - centerV >= w - centerW >= x - centerX >= y - centerY >= z - centerZ >= 0.
  *  
  * @author Jaume
  *
@@ -29,508 +30,493 @@ import cellularautomata.model.IsotropicHypercubicModelAsymmetricSection;
 public interface IsotropicHypercubicModelAsymmetricSection5D extends Model5D, IsotropicHypercubicModelAsymmetricSection {
 	
 	@Override
-	default Model5D wholeGrid() {
+	default Model5D wholeIsotropicModel() {
 		return new IsotropicHypercubicModel5D<IsotropicHypercubicModelAsymmetricSection5D>(this);
 	}
 
 	@Override
-	default int getMinV() { return 0; }
+	default int getMaxV() { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxV() { return getSize(); }
+	default int getMinVAtW(int w) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtW(int w) { return w; }
+	default int getMaxVAtW(int w) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtW(int w) { return getSize(); }
+	default int getMinVAtX(int x) { return x - getMinX() + getMinV(); }
 
 	@Override
-	default int getMinVAtX(int x) { return x; }
+	default int getMaxVAtX(int x) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtX(int x) { return getSize(); }
+	default int getMinVAtY(int y) { return y - getMinY() + getMinV(); }
 
 	@Override
-	default int getMinVAtY(int y) { return y; }
+	default int getMaxVAtY(int y) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtY(int y) { return getSize(); }
+	default int getMinVAtZ(int z) { return z - getMinZ() + getMinV(); }
 
 	@Override
-	default int getMinVAtZ(int z) { return z; }
+	default int getMaxVAtZ(int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtZ(int z) { return getSize(); }
+	default int getMinVAtWX(int w, int x) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWX(int w, int x) { return w; }
+	default int getMaxVAtWX(int w, int x) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWX(int w, int x) { return getSize(); }
+	default int getMinVAtWY(int w, int y) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWY(int w, int y) { return w; }
+	default int getMaxVAtWY(int w, int y) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWY(int w, int y) { return getSize(); }
+	default int getMinVAtWZ(int w, int z) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWZ(int w, int z) { return w; }
+	default int getMaxVAtWZ(int w, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWZ(int w, int z) { return getSize(); }
+	default int getMinVAtXY(int x, int y) { return x - getMinX() + getMinV(); }
 
 	@Override
-	default int getMinVAtXY(int x, int y) { return x; }
+	default int getMaxVAtXY(int x, int y) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtXY(int x, int y) { return getSize(); }
+	default int getMinVAtXZ(int x, int z) { return x - getMinX() + getMinV(); }
 
 	@Override
-	default int getMinVAtXZ(int x, int z) { return x; }
+	default int getMaxVAtXZ(int x, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtXZ(int x, int z) { return getSize(); }
+	default int getMinVAtYZ(int y, int z) { return y - getMinY() + getMinV(); }
 
 	@Override
-	default int getMinVAtYZ(int y, int z) { return y; }
+	default int getMaxVAtYZ(int y, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtYZ(int y, int z) { return getSize(); }
+	default int getMinVAtWXY(int w, int x, int y) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWXY(int w, int x, int y) { return w; }
+	default int getMaxVAtWXY(int w, int x, int y) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWXY(int w, int x, int y) { return getSize(); }
+	default int getMinVAtWXZ(int w, int x, int z) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWXZ(int w, int x, int z) { return w; }
+	default int getMaxVAtWXZ(int w, int x, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWXZ(int w, int x, int z) { return getSize(); }
+	default int getMinVAtWYZ(int w, int y, int z) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinVAtWYZ(int w, int y, int z) { return w; }
+	default int getMaxVAtWYZ(int w, int y, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtWYZ(int w, int y, int z) { return getSize(); }
+	default int getMinVAtXYZ(int x, int y, int z) { return x - getMinX() + getMinV(); }
 
 	@Override
-	default int getMinVAtXYZ(int x, int y, int z) { return x; }
+	default int getMaxVAtXYZ(int x, int y, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxVAtXYZ(int x, int y, int z) { return getSize(); }
+	default int getMinV(int w, int x, int y, int z) { return w - getMinW() + getMinV(); }
 
 	@Override
-	default int getMinV(int w, int x, int y, int z) { return w; }
+	default int getMaxV(int w, int x, int y, int z) { return getMinV() + getSize() - 1; }
 
 	@Override
-	default int getMaxV(int w, int x, int y, int z) { return getSize(); }
+	default int getMaxW() { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinW() { return 0; }
+	default int getMinWAtV(int v) { return getMinW(); }
 
 	@Override
-	default int getMaxW() { return getSize(); }
+	default int getMaxWAtV(int v) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtV(int v) { return 0; }
+	default int getMinWAtX(int x) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtV(int v) { return v; }
+	default int getMaxWAtX(int x) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtX(int x) { return x; }
+	default int getMinWAtY(int y) { return y - getMinY() + getMinW(); }
 
 	@Override
-	default int getMaxWAtX(int x) { return getSize(); }
+	default int getMaxWAtY(int y) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtY(int y) { return y; }
+	default int getMinWAtZ(int z) { return z - getMinZ() + getMinW(); }
 
 	@Override
-	default int getMaxWAtY(int y) { return getSize(); }
+	default int getMaxWAtZ(int z) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtZ(int z) { return z; }
+	default int getMinWAtVX(int v, int x) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtZ(int z) { return getSize(); }
+	default int getMaxWAtVX(int v, int x) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVX(int v, int x) { return x; }
+	default int getMinWAtVY(int v, int y) { return y - getMinY() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVX(int v, int x) { return v; }
+	default int getMaxWAtVY(int v, int y) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVY(int v, int y) { return y; }
+	default int getMinWAtVZ(int v, int z) { return z - getMinZ() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVY(int v, int y) { return v; }
+	default int getMaxWAtVZ(int v, int z) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVZ(int v, int z) { return z; }
+	default int getMinWAtXY(int x, int y) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVZ(int v, int z) { return v; }
+	default int getMaxWAtXY(int x, int y) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtXY(int x, int y) { return x; }
+	default int getMinWAtXZ(int x, int z) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtXY(int x, int y) { return getSize(); }
+	default int getMaxWAtXZ(int x, int z) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtXZ(int x, int z) { return x; }
+	default int getMinWAtYZ(int y, int z) { return y - getMinY() + getMinW(); }
 
 	@Override
-	default int getMaxWAtXZ(int x, int z) { return getSize(); }
+	default int getMaxWAtYZ(int y, int z) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtYZ(int y, int z) { return y; }
+	default int getMinWAtVXY(int v, int x, int y) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtYZ(int y, int z) { return getSize(); }
+	default int getMaxWAtVXY(int v, int x, int y) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVXY(int v, int x, int y) { return x; }
+	default int getMinWAtVXZ(int v, int x, int z) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVXY(int v, int x, int y) { return v; }
+	default int getMaxWAtVXZ(int v, int x, int z) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVXZ(int v, int x, int z) { return x; }
+	default int getMinWAtVYZ(int v, int y, int z) { return y - getMinY() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVXZ(int v, int x, int z) { return v; }
+	default int getMaxWAtVYZ(int v, int y, int z) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinWAtVYZ(int v, int y, int z) { return y; }
+	default int getMinWAtXYZ(int x, int y, int z) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtVYZ(int v, int y, int z) { return v; }
+	default int getMaxWAtXYZ(int x, int y, int z) { return getMinW() + getSize() - 1; }
 
 	@Override
-	default int getMinWAtXYZ(int x, int y, int z) { return x; }
+	default int getMinW(int v, int x, int y, int z) { return x - getMinX() + getMinW(); }
 
 	@Override
-	default int getMaxWAtXYZ(int x, int y, int z) { return getSize(); }
+	default int getMaxW(int v, int x, int y, int z) { return v - getMinV() + getMinW(); }
 
 	@Override
-	default int getMinW(int v, int x, int y, int z) { return x; }
+	default int getMaxX() { return getMinX() + getSize() - 1; }
 
 	@Override
-	default int getMaxW(int v, int x, int y, int z) { return v; }
+	default int getMinXAtV(int v) { return getMinX(); }
 
 	@Override
-	default int getMinX() { return 0; }
+	default int getMaxXAtV(int v) { return v - getMinV() + getMinX(); }
 
 	@Override
-	default int getMaxX() { return getSize(); }
+	default int getMinXAtW(int w) { return getMinX(); }
 
 	@Override
-	default int getMinXAtV(int v) { return 0; }
+	default int getMaxXAtW(int w) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtV(int v) { return v; }
+	default int getMinXAtY(int y) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtW(int w) { return 0; }
+	default int getMaxXAtY(int y) { return getMinX() + getSize() - 1; }
 
 	@Override
-	default int getMaxXAtW(int w) { return w; }
+	default int getMinXAtZ(int z) { return z - getMinZ() + getMinX(); }
 
 	@Override
-	default int getMinXAtY(int y) { return y; }
+	default int getMaxXAtZ(int z) { return getMinX() + getSize() - 1; }
 
 	@Override
-	default int getMaxXAtY(int y) { return getSize(); }
+	default int getMinXAtVW(int v, int w) { return getMinX(); }
 
 	@Override
-	default int getMinXAtZ(int z) { return z; }
+	default int getMaxXAtVW(int v, int w) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtZ(int z) { return getSize(); }
+	default int getMinXAtVY(int v, int y) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtVW(int v, int w) { return 0; }
+	default int getMaxXAtVY(int v, int y) { return v - getMinV() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVW(int v, int w) { return w; }
+	default int getMinXAtVZ(int v, int z) { return z - getMinZ() + getMinX(); }
 
 	@Override
-	default int getMinXAtVY(int v, int y) { return y; }
+	default int getMaxXAtVZ(int v, int z) { return v - getMinV() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVY(int v, int y) { return v; }
+	default int getMinXAtWY(int w, int y) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtVZ(int v, int z) { return z; }
+	default int getMaxXAtWY(int w, int y) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVZ(int v, int z) { return v; }
+	default int getMinXAtWZ(int w, int z) { return z - getMinZ() + getMinX(); }
 
 	@Override
-	default int getMinXAtWY(int w, int y) { return y; }
+	default int getMaxXAtWZ(int w, int z) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtWY(int w, int y) { return w; }
+	default int getMinXAtYZ(int y, int z) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtWZ(int w, int z) { return z; }
+	default int getMaxXAtYZ(int y, int z) { return getMinX() + getSize() - 1; }
 
 	@Override
-	default int getMaxXAtWZ(int w, int z) { return w; }
+	default int getMinXAtVWY(int v, int w, int y) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtYZ(int y, int z) { return y; }
+	default int getMaxXAtVWY(int v, int w, int y) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtYZ(int y, int z) { return getSize(); }
+	default int getMinXAtVWZ(int v, int w, int z) { return z - getMinZ() + getMinX(); }
 
 	@Override
-	default int getMinXAtVWY(int v, int w, int y) { return y; }
+	default int getMaxXAtVWZ(int v, int w, int z) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVWY(int v, int w, int y) { return w; }
+	default int getMinXAtVYZ(int v, int y, int z) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtVWZ(int v, int w, int z) { return z; }
+	default int getMaxXAtVYZ(int v, int y, int z) { return v - getMinV() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVWZ(int v, int w, int z) { return w; }
+	default int getMinXAtWYZ(int w, int y, int z) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtVYZ(int v, int y, int z) { return y; }
+	default int getMaxXAtWYZ(int w, int y, int z) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtVYZ(int v, int y, int z) { return v; }
+	default int getMinX(int v, int w, int y, int z) { return y - getMinY() + getMinX(); }
 
 	@Override
-	default int getMinXAtWYZ(int w, int y, int z) { return y; }
+	default int getMaxX(int v, int w, int y, int z) { return w - getMinW() + getMinX(); }
 
 	@Override
-	default int getMaxXAtWYZ(int w, int y, int z) { return w; }
+	default int getMaxY() { return getMinY() + getSize() - 1; }
 
 	@Override
-	default int getMinX(int v, int w, int y, int z) { return y; }
+	default int getMinYAtV(int v) { return getMinY(); }
 
 	@Override
-	default int getMaxX(int v, int w, int y, int z) { return w; }
+	default int getMaxYAtV(int v) { return v - getMinV() + getMinY(); }
 
 	@Override
-	default int getMinY() { return 0; }
+	default int getMinYAtW(int w) { return getMinY(); }
 
 	@Override
-	default int getMaxY() { return getSize(); }
+	default int getMaxYAtW(int w) { return w - getMinW() + getMinY(); }
 
 	@Override
-	default int getMinYAtV(int v) { return 0; }
+	default int getMinYAtX(int x) { return getMinY(); }
 
 	@Override
-	default int getMaxYAtV(int v) { return v; }
+	default int getMaxYAtX(int x) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtW(int w) { return 0; }
+	default int getMinYAtZ(int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtW(int w) { return w; }
+	default int getMaxYAtZ(int z) { return getMinY() + getSize() - 1; }
 
 	@Override
-	default int getMinYAtX(int x) { return 0; }
+	default int getMinYAtVW(int v, int w) { return getMinY(); }
 
 	@Override
-	default int getMaxYAtX(int x) { return x; }
+	default int getMaxYAtVW(int v, int w) { return w - getMinW() + getMinY(); }
 
 	@Override
-	default int getMinYAtZ(int z) { return z; }
+	default int getMinYAtVX(int v, int x) { return getMinY(); }
 
 	@Override
-	default int getMaxYAtZ(int z) { return getSize(); }
+	default int getMaxYAtVX(int v, int x) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtVW(int v, int w) { return 0; }
+	default int getMinYAtVZ(int v, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtVW(int v, int w) { return w; }
+	default int getMaxYAtVZ(int v, int z) { return v - getMinV() + getMinY(); }
 
 	@Override
-	default int getMinYAtVX(int v, int x) { return 0; }
+	default int getMinYAtWX(int w, int x) { return getMinY(); }
 
 	@Override
-	default int getMaxYAtVX(int v, int x) { return x; }
+	default int getMaxYAtWX(int w, int x) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtVZ(int v, int z) { return z; }
+	default int getMinYAtWZ(int w, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtVZ(int v, int z) { return v; }
+	default int getMaxYAtWZ(int w, int z) { return w - getMinW() + getMinY(); }
 
 	@Override
-	default int getMinYAtWX(int w, int x) { return 0; }
+	default int getMinYAtXZ(int x, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtWX(int w, int x) { return x; }
+	default int getMaxYAtXZ(int x, int z) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtWZ(int w, int z) { return z; }
+	default int getMinYAtVWX(int v, int w, int x) { return getMinY(); }
 
 	@Override
-	default int getMaxYAtWZ(int w, int z) { return w; }
+	default int getMaxYAtVWX(int v, int w, int x) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtXZ(int x, int z) { return z; }
+	default int getMinYAtVWZ(int v, int w, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtXZ(int x, int z) { return x; }
+	default int getMaxYAtVWZ(int v, int w, int z) { return w - getMinW() + getMinY(); }
 
 	@Override
-	default int getMinYAtVWX(int v, int w, int x) { return 0; }
+	default int getMinYAtVXZ(int v, int x, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtVWX(int v, int w, int x) { return x; }
+	default int getMaxYAtVXZ(int v, int x, int z) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtVWZ(int v, int w, int z) { return z; }
+	default int getMinYAtWXZ(int w, int x, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtVWZ(int v, int w, int z) { return w; }
+	default int getMaxYAtWXZ(int w, int x, int z) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtVXZ(int v, int x, int z) { return z; }
+	default int getMinY(int v, int w, int x, int z) { return z - getMinZ() + getMinY(); }
 
 	@Override
-	default int getMaxYAtVXZ(int v, int x, int z) { return x; }
+	default int getMaxY(int v, int w, int x, int z) { return x - getMinX() + getMinY(); }
 
 	@Override
-	default int getMinYAtWXZ(int w, int x, int z) { return z; }
+	default int getMaxZ() { return getMinZ() + getSize() - 1; }
 
 	@Override
-	default int getMaxYAtWXZ(int w, int x, int z) { return x; }
+	default int getMinZAtV(int v) { return getMinZ(); }
 
 	@Override
-	default int getMinY(int v, int w, int x, int z) { return z; }
+	default int getMaxZAtV(int v) { return v - getMinV() + getMinZ(); }
 
 	@Override
-	default int getMaxY(int v, int w, int x, int z) { return x; }
+	default int getMinZAtW(int w) { return getMinZ(); }
 
 	@Override
-	default int getMinZ() { return 0; }
+	default int getMaxZAtW(int w) { return w - getMinW() + getMinZ(); }
 
 	@Override
-	default int getMaxZ() { return getSize(); }
+	default int getMinZAtX(int x) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtV(int v) { return 0; }
+	default int getMaxZAtX(int x) { return x - getMinX() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtV(int v) { return v; }
+	default int getMinZAtY(int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtW(int w) { return 0; }
+	default int getMaxZAtY(int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtW(int w) { return w; }
+	default int getMinZAtVW(int v, int w) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtX(int x) { return 0; }
+	default int getMaxZAtVW(int v, int w) { return w - getMinW() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtX(int x) { return x; }
+	default int getMinZAtVX(int v, int x) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtY(int y) { return 0; }
+	default int getMaxZAtVX(int v, int x) { return x - getMinX() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtY(int y) { return y; }
+	default int getMinZAtVY(int v, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVW(int v, int w) { return 0; }
+	default int getMaxZAtVY(int v, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtVW(int v, int w) { return w; }
+	default int getMinZAtWX(int w, int x) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVX(int v, int x) { return 0; }
+	default int getMaxZAtWX(int w, int x) { return x - getMinX() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtVX(int v, int x) { return x; }
+	default int getMinZAtWY(int w, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVY(int v, int y) { return 0; }
+	default int getMaxZAtWY(int w, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtVY(int v, int y) { return y; }
+	default int getMinZAtXY(int x, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtWX(int w, int x) { return 0; }
+	default int getMaxZAtXY(int x, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtWX(int w, int x) { return x; }
+	default int getMinZAtVWX(int v, int w, int x) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtWY(int w, int y) { return 0; }
+	default int getMaxZAtVWX(int v, int w, int x) { return x - getMinX() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtWY(int w, int y) { return y; }
+	default int getMinZAtVWY(int v, int w, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtXY(int x, int y) { return 0; }
+	default int getMaxZAtVWY(int v, int w, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtXY(int x, int y) { return y; }
+	default int getMinZAtVXY(int v, int x, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVWX(int v, int w, int x) { return 0; }
+	default int getMaxZAtVXY(int v, int x, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtVWX(int v, int w, int x) { return x; }
+	default int getMinZAtWXY(int w, int x, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVWY(int v, int w, int y) { return 0; }
+	default int getMaxZAtWXY(int w, int x, int y) { return y - getMinY() + getMinZ(); }
 
 	@Override
-	default int getMaxZAtVWY(int v, int w, int y) { return y; }
+	default int getMinZ(int v, int w, int x, int y) { return getMinZ(); }
 
 	@Override
-	default int getMinZAtVXY(int v, int x, int y) { return 0; }
+	default int getMaxZ(int v, int w, int x, int y) { return y - getMinY() + getMinZ(); }
 
-	@Override
-	default int getMaxZAtVXY(int v, int x, int y) { return y; }
-
-	@Override
-	default int getMinZAtWXY(int w, int x, int y) { return 0; }
-
-	@Override
-	default int getMaxZAtWXY(int w, int x, int y) { return y; }
-
-	@Override
-	default int getMinZ(int v, int w, int x, int y) { return 0; }
-
-	@Override
-	default int getMaxZ(int v, int w, int x, int y) { return y; }
-	
 	@Override
 	default int getMaxCoordinate(int axis) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis);
-	}
-
-	@Override
-	default int getMaxCoordinate(int axis, PartialCoordinates coordinates) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis, coordinates);
-	}
-	
-	@Override
-	default int getMinCoordinate(int axis) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMinCoordinate(axis);
+	    return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis);
 	}
 
 	@Override
 	default int getMinCoordinate(int axis, PartialCoordinates coordinates) {
-		return IsotropicHypercubicModelAsymmetricSection.super.getMinCoordinate(axis, coordinates);
+	    return IsotropicHypercubicModelAsymmetricSection.super.getMinCoordinate(axis, coordinates);
+	}
+
+	@Override
+	default int getMaxCoordinate(int axis, PartialCoordinates coordinates) {
+	    return IsotropicHypercubicModelAsymmetricSection.super.getMaxCoordinate(axis, coordinates);
+	}
+	
+	@Override
+	default Coordinates getMinCoordinates() {
+		return new Coordinates(new int[] {getMinV(), getMinW(), getMinX(), getMinY(), getMinZ()});
 	}
 
 }

@@ -23,9 +23,9 @@ import java.util.List;
 
 import cellularautomata.Direction;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model2d.IsotropicSquareBooleanModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanModelAsymmetricSection;
 
-public class SimpleLongAetherTopplingAlternationCompliance2D implements IsotropicSquareBooleanModelAsymmetricSection {
+public class SimpleLongAetherTopplingAlternationCompliance2D implements CenteredIsotropicSquareBooleanModelAsymmetricSection {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -6148914691236517205L;
@@ -241,7 +241,7 @@ public class SimpleLongAetherTopplingAlternationCompliance2D implements Isotropi
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -272,7 +272,7 @@ public class SimpleLongAetherTopplingAlternationCompliance2D implements Isotropi
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue + "/toppling_alternation_compliance";
 	}
 

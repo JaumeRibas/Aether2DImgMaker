@@ -21,10 +21,9 @@ import cellularautomata.Coordinates;
 public interface MultidimensionalObjectArray<Object_Type> extends MultidimensionalArray, Iterable<Object_Type> {
 	
 	/**
-	 * <p>Gets the element at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Gets the element at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @return
@@ -32,10 +31,9 @@ public interface MultidimensionalObjectArray<Object_Type> extends Multidimension
 	Object_Type get(Coordinates indexes);
 
 	/**
-	 * <p>Sets the element at the given indexes.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Sets the element at the given indexes. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @param element

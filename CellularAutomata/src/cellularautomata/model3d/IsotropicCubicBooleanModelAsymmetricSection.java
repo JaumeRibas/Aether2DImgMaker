@@ -21,7 +21,7 @@ import cellularautomata.model.IsotropicHypercubicBooleanModelAsymmetricSection;
 public interface IsotropicCubicBooleanModelAsymmetricSection extends BooleanModel3D, IsotropicCubicModelAsymmetricSection, IsotropicHypercubicBooleanModelAsymmetricSection {
 
 	@Override
-	default BooleanModel3D wholeGrid() {
+	default BooleanModel3D wholeIsotropicModel() {
 		return new IsotropicCubicBooleanModel(this);
 	}
 }

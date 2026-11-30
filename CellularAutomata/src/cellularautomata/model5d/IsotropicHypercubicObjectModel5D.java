@@ -24,6 +24,16 @@ public class IsotropicHypercubicObjectModel5D<AsymmetricSection_Type extends Iso
 	
 	@Override
 	public Object_Type getFromPosition(int v, int w, int x, int y, int z) throws Exception {	
+		int centerV = asymmetricSection.getMinV();
+		int centerW = asymmetricSection.getMinW();
+		int centerX = asymmetricSection.getMinX();
+		int centerY = asymmetricSection.getMinY();
+		int centerZ = asymmetricSection.getMinZ();
+		v -= centerV;
+		w -= centerW;
+		x -= centerX;
+		y -= centerY;
+		z -= centerZ;
 		if (v < 0) v = -v;
 		if (w < 0) w = -w;
 		if (x < 0) x = -x;
@@ -59,6 +69,11 @@ public class IsotropicHypercubicObjectModel5D<AsymmetricSection_Type extends Iso
 				v = swp;
 			}
 		} while (!sorted);
+		v += centerV;
+		w += centerW;
+		x += centerX;
+		y += centerY;
+		z += centerZ;
 		return asymmetricSection.getFromPosition(v, w, x, y, z);
 	}
 

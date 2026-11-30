@@ -31,12 +31,12 @@ public class IsotropicModel1D<AsymmetricSection_Type extends IsotropicModelAsymm
 
 	@Override
 	public int getMinX() {
-		return -asymmetricSection.getSize();
+		return asymmetricSection.getMinX() - asymmetricSection.getSize() + 1;
 	}
 
 	@Override
 	public int getMaxX() {
-		return asymmetricSection.getSize();
+		return asymmetricSection.getMaxX();
 	}
 
 }

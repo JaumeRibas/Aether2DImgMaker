@@ -20,7 +20,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareLongArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareLongArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 2D with a single source initial configuration
@@ -28,7 +28,7 @@ import cellularautomata.model2d.IsotropicSquareLongArrayModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class LongAether2D extends IsotropicSquareLongArrayModelAsymmetricSection {
+public class LongAether2D extends CenteredIsotropicSquareLongArrayModelAsymmetricSection {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -6148914691236517205L;
@@ -88,14 +88,13 @@ public class LongAether2D extends IsotropicSquareLongArrayModelAsymmetricSection
 	public Boolean nextStep() {
 		long[][] newGrid = new long[maxX + 3][];
 		boolean changed = false;
-		long currentValue, greaterXNeighborValue;
 		long[] smallerXSlice = null, currentXSlice = grid[0], greaterXSlice = grid[1];
 		long[] newSmallerXSlice = null, newCurrentXSlice = new long[1], newGreaterXSlice = new long[2];// build new grid progressively to save memory 
 		newGrid[0] = newCurrentXSlice;
 		newGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		long currentValue = currentXSlice[0];
+		long greaterXNeighborValue = greaterXSlice[0];
 		if (greaterXNeighborValue < currentValue) {
 			long toShare = currentValue - greaterXNeighborValue;
 			long share = toShare/5;
@@ -1203,7 +1202,7 @@ public class LongAether2D extends IsotropicSquareLongArrayModelAsymmetricSection
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1227,7 +1226,7 @@ public class LongAether2D extends IsotropicSquareLongArrayModelAsymmetricSection
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue;
 	}
 

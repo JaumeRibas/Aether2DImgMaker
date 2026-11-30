@@ -25,7 +25,7 @@ import cellularautomata.Constants;
 import cellularautomata.Direction;
 import cellularautomata.Utils;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model4d.IsotropicHypercubicNumericModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicNumericModelAsymmetricSection4D;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -34,7 +34,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class SimpleBigIntAether4D implements IsotropicHypercubicNumericModelAsymmetricSection4D<BigInt> {
+public class SimpleBigIntAether4D implements CenteredIsotropicHypercubicNumericModelAsymmetricSection4D<BigInt> {
 	
 	/** 4D array representing the grid **/
 	private BigInt[][][][] grid;
@@ -48,7 +48,7 @@ public class SimpleBigIntAether4D implements IsotropicHypercubicNumericModelAsym
 	/** Whether or not the values reached the bounds of the array */
 	private boolean boundsReached;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 
@@ -269,7 +269,7 @@ public class SimpleBigIntAether4D implements IsotropicHypercubicNumericModelAsym
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxW = grid.length - 1 - originIndex;
 		int valuesMaxW;
 		if (boundsReached) {
@@ -300,7 +300,7 @@ public class SimpleBigIntAether4D implements IsotropicHypercubicNumericModelAsym
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + folderName;
 	}
 	

@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model3d.IsotropicCubicIntArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicIntArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton in 3D with a single source initial configuration.
@@ -29,7 +29,7 @@ import cellularautomata.model3d.IsotropicCubicIntArrayModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class IntSunflower3D extends IsotropicCubicIntArrayModelAsymmetricSection {
+public class IntSunflower3D extends CenteredIsotropicCubicIntArrayModelAsymmetricSection {
 	
 	private final int initialValue;
 	private long step;
@@ -719,7 +719,7 @@ public class IntSunflower3D extends IsotropicCubicIntArrayModelAsymmetricSection
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -747,7 +747,7 @@ public class IntSunflower3D extends IsotropicCubicIntArrayModelAsymmetricSection
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/3D/" + initialValue + "/0";
 	}
 

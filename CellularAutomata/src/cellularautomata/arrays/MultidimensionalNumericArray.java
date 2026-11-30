@@ -23,10 +23,9 @@ import cellularautomata.Coordinates;
 public interface MultidimensionalNumericArray<Number_Type extends FieldElement<Number_Type> & Comparable<Number_Type>> extends MultidimensionalObjectArray<Number_Type> {
 
 	/**
-	 * <p>Adds a value to the position at the given indexes and returns the resulting value.</p>
-	 * <p>It is not defined to call this method with an index count different form the dimension of the array. 
-	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.</p>
-	 * <p>It is also not defined to call this method with indexes outside the bounds of the array.</p>
+	 * <p>Adds a value to the position at the given indexes and returns the resulting value. It is not defined to call this method with an index count different form the dimension of the array. 
+	 * These can be obtained by calling {@link Coordinates#getCount()} and {@link #getDimension()} respectively.
+	 * It is also not defined to call this method with indexes outside the bounds of the array.</p>
 	 * 
 	 * @param indexes
 	 * @param value

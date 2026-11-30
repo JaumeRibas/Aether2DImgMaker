@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model4d.IsotropicHypercubicLongArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton in 4D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model4d.IsotropicHypercubicLongArrayModelAsymmetricSecti
  * @author Jaume
  *
  */
-public class LongSunflower4D extends IsotropicHypercubicLongArrayModelAsymmetricSection4D {
+public class LongSunflower4D extends CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D {
 	
 	private final long initialValue;
 	private long step;
@@ -260,7 +260,7 @@ public class LongSunflower4D extends IsotropicHypercubicLongArrayModelAsymmetric
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.length - 1;
 	}
 
@@ -284,7 +284,7 @@ public class LongSunflower4D extends IsotropicHypercubicLongArrayModelAsymmetric
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + initialValue + "/0";
 	}
 	

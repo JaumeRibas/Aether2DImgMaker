@@ -42,11 +42,9 @@ public final class Constants {
 	 */
 	public static final int MAX_INITIAL_VALUE_LENGTH_IN_PATH = 50;
 	
-	public static final String[] LOWERCASE_ABC = new String[] {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"};
-	
-	public static final String[] UPPERCASE_ABC = new String[] {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"};
-	
 	public static final int ABC_LENGTH = 26;
 	
-	public static final String BASE_TEN_DIGITS = "0123456789";
+	public static final int CHARACTER_BEFORE_ZERO = 47;
+	
+	public static final int CHARACTER_AFTER_NINE = 58;
 }

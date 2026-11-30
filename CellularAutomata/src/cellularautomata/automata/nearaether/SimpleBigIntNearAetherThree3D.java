@@ -26,7 +26,7 @@ import cellularautomata.Constants;
 import cellularautomata.Direction;
 import cellularautomata.Utils;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model3d.IsotropicCubicNumericModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicNumericModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -35,7 +35,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class SimpleBigIntNearAetherThree3D implements IsotropicCubicNumericModelAsymmetricSection<BigInt>, Serializable {	
+public class SimpleBigIntNearAetherThree3D implements CenteredIsotropicCubicNumericModelAsymmetricSection<BigInt>, Serializable {	
 	
 	/**
 	 * 
@@ -54,7 +54,7 @@ public class SimpleBigIntNearAetherThree3D implements IsotropicCubicNumericModel
 	/** Whether or not the values reached the bounds of the array */
 	private boolean boundsReached;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 	
@@ -256,7 +256,7 @@ public class SimpleBigIntNearAetherThree3D implements IsotropicCubicNumericModel
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -287,7 +287,7 @@ public class SimpleBigIntNearAetherThree3D implements IsotropicCubicNumericModel
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String strInitialValue = initialValue.toString();
 		if (strInitialValue.length() > Constants.MAX_INITIAL_VALUE_LENGTH_IN_PATH)
 			strInitialValue = folderName;

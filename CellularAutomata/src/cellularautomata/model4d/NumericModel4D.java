@@ -27,9 +27,9 @@ public interface NumericModel4D<Number_Type extends FieldElement<Number_Type> & 
 
 	@Override
 	default MinAndMax<Number_Type> getMinAndMax() throws Exception {
-		int maxW = getMaxW(), minW = getMinW(), maxX, maxY, maxZ, minZ;
-		int minX = getMinXAtW(minW);
-		int minY = getMinYAtWX(minW, minX);
+		int maxW = getMaxW(), minW = getMinW(), maxX, minX, maxY, minY, maxZ, minZ;
+		minX = getMinXAtW(minW);
+		minY = getMinYAtWX(minW, minX);
 		Number_Type minValue = getFromPosition(minW, minX, minY, getMinZ(minW, minX, minY));
 		Number_Type maxValue = minValue;
 		for (int w = minW; w <= maxW; w++) {
@@ -71,7 +71,7 @@ public interface NumericModel4D<Number_Type extends FieldElement<Number_Type> & 
 				for (; y <= maxY && maxValue == null; y++) {
 					minZ = getMinZ(w, x, y);
 					maxZ = getMaxZ(w, x, y);
-					boolean isPositionEven = (minZ+w+x+y)%2 == 0;
+					boolean isPositionEven = (minZ+w+x+y)%2 == 0;//it's ok if it overflows
 					if (isPositionEven != isEven) {
 						minZ++;
 					}

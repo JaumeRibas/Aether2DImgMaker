@@ -26,9 +26,9 @@ import cellularautomata.Coordinates;
 import cellularautomata.Direction;
 import cellularautomata.arrays.HypercubicBooleanArray;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model4d.IsotropicHypercubicBooleanModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicBooleanModelAsymmetricSection4D;
 
-public class SimpleLongAetherTopplingAlternationCompliance4D implements IsotropicHypercubicBooleanModelAsymmetricSection4D {	
+public class SimpleLongAetherTopplingAlternationCompliance4D implements CenteredIsotropicHypercubicBooleanModelAsymmetricSection4D {	
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -2635249153387078803L;
@@ -280,7 +280,7 @@ public class SimpleLongAetherTopplingAlternationCompliance4D implements Isotropi
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxW = grid.length - 1 - originIndex;
 		int valuesMaxW;
 		if (boundsReached) {
@@ -311,7 +311,7 @@ public class SimpleLongAetherTopplingAlternationCompliance4D implements Isotropi
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + initialValue + "/toppling_alternation_compliance";
 	}
 	

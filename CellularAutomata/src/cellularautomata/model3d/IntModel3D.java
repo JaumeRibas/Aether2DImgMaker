@@ -27,8 +27,7 @@ import cellularautomata.numbers.BigInt;
 public interface IntModel3D extends Model3D, IntModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param x the position on the x-axis
 	 * @param y the position on the y-axis
@@ -45,14 +44,14 @@ public interface IntModel3D extends Model3D, IntModel {
 
 	@Override
 	default int[] getMinAndMax() throws Exception {
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY, maxZ, minZ;
 		int maxValue = Integer.MIN_VALUE, minValue = Integer.MAX_VALUE;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinYAtX(x);
-			maxY = getMaxYAtX(x);
+			int minY = getMinYAtX(x);
+			int maxY = getMaxYAtX(x);
 			for (int y = minY; y <= maxY; y++) {
-				minZ = getMinZ(x, y);
-				maxZ = getMaxZ(x, y);
+				int minZ = getMinZ(x, y);
+				int maxZ = getMaxZ(x, y);
 				for (int z = minZ; z <= maxZ; z++) {
 					int value = getFromPosition(x, y, z);
 					if (value > maxValue)
@@ -68,15 +67,15 @@ public interface IntModel3D extends Model3D, IntModel {
 	@Override
 	default int[] getEvenOddPositionsMinAndMax(boolean isEven) throws Exception {
 		boolean anyPositionMatches = false;
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY, maxZ, minZ;
 		int minValue = Integer.MAX_VALUE, maxValue = Integer.MIN_VALUE;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinYAtX(x);
-			maxY = getMaxYAtX(x);
+			int minY = getMinYAtX(x);
+			int maxY = getMaxYAtX(x);
 			for (int y = minY; y <= maxY; y++) {
-				minZ = getMinZ(x, y);
-				maxZ = getMaxZ(x, y);
-				boolean isPositionEven = (minZ+x+y)%2 == 0;
+				int minZ = getMinZ(x, y);
+				int maxZ = getMaxZ(x, y);
+				boolean isPositionEven = (minZ+x+y)%2 == 0;//it's ok if it overflows
 				if (isPositionEven != isEven) {
 					minZ++;
 				}
@@ -96,13 +95,13 @@ public interface IntModel3D extends Model3D, IntModel {
 	@Override
 	default BigInt getTotal() throws Exception {
 		BigInt total = BigInt.ZERO;
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY, maxZ, minZ;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinYAtX(x);
-			maxY = getMaxYAtX(x);
+			int minY = getMinYAtX(x);
+			int maxY = getMaxYAtX(x);
 			for (int y = minY; y <= maxY; y++) {
-				minZ = getMinZ(x, y);
-				maxZ = getMaxZ(x, y);
+				int minZ = getMinZ(x, y);
+				int maxZ = getMaxZ(x, y);
 				for (int z = minZ; z <= maxZ; z++) {
 					total = total.add(BigInt.valueOf(getFromPosition(x, y, z)));
 				}

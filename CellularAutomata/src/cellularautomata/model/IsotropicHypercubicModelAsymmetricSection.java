@@ -16,64 +16,66 @@
  */
 package cellularautomata.model;
 
+import cellularautomata.Coordinates;
 import cellularautomata.PartialCoordinates;
 
 /**
- * An asymmetric section of an isotropic hypercubic region of a grid with center at the origin of coordinates.
- * The asymmetric section is the one within the region where x1 >= x2 >= x3 ... >= xN >= 0.
+ * An asymmetric section of an isotropic hypercubic region of a grid with a center position.
+ * The asymmetric section is the one within the region where x1 - centerX1 >= x2 - centerX2 >= x3 - centerX3 ... >= xN - centerXN >= 0.
  *  
  * @author Jaume
  *
  */
 public interface IsotropicHypercubicModelAsymmetricSection extends Model {
-	
-	default Model wholeGrid() {
-		return new IsotropicHypercubicModel<IsotropicHypercubicModelAsymmetricSection>(this);
-	}
 
-	@Override
-	default int getMinCoordinate(int axis) {
-		return 0;
+	default Model wholeIsotropicModel() {
+		return new IsotropicHypercubicModel<IsotropicHypercubicModelAsymmetricSection>(this);
 	}
 	
 	@Override
 	default int getMaxCoordinate(int axis) {
-		return getSize();
-	}
-
-	@Override
-	default int getMaxCoordinate(int axis, PartialCoordinates coordinates) {
-		if (axis > 0) {
-			for (int i = axis - 1; i >= 0; i--) {
-				Integer coord = coordinates.get(i);
-				if (coord != null) {
-					return coord;
-				}
-			}
-		}
-		return getSize();
+		return getMinCoordinate(axis) + getSize() - 1;
 	}
 
 	@Override
 	default int getMinCoordinate(int axis, PartialCoordinates coordinates) {
 		int coordCount = coordinates.getCount();
-		if (axis < coordCount - 1) {
-			for (int i = axis + 1; i < coordCount; i++) {
-				Integer coord = coordinates.get(i);
-				if (coord != null) {
-					return coord;
-				}
+		for (int i = axis + 1; i < coordCount; i++) {
+			Integer coord = coordinates.get(i);
+			if (coord != null) {
+				return coord - getMinCoordinate(i) + getMinCoordinate(axis);
 			}
 		}
-		return 0;
+		return getMinCoordinate(axis); 
+	}
+
+	@Override
+	default int getMaxCoordinate(int axis, PartialCoordinates coordinates) {
+		for (int i = axis - 1; i >= 0; i--) {
+			Integer coord = coordinates.get(i);
+			if (coord != null) {
+				return coord - getMinCoordinate(i) + getMinCoordinate(axis);
+			}
+		}
+		return getSize() + getMinCoordinate(axis) - 1;
 	}
 	
+	//I'm not sure I like this method's name
 	int getSize();
 	
-	String getWholeGridSubfolderPath();
+	default Coordinates getMinCoordinates() {
+		int dimension = getGridDimension();
+		int[] coordinates = new int[dimension];
+		for (int axis = 0; axis != dimension; axis++) {
+			coordinates[axis] = getMinCoordinate(axis);
+		}
+		return new Coordinates(coordinates);
+	}
+	
+	String getWholeIsotropicModelSubfolderPath();
 	
 	default String getSubfolderPath() {
-		return getWholeGridSubfolderPath() + "/asymmetric_section";
+		return getWholeIsotropicModelSubfolderPath() + "/asymmetric_section";
 	}
 	
 }

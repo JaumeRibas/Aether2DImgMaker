@@ -21,7 +21,7 @@ import cellularautomata.model.IsotropicHypercubicIntModelAsymmetricSection;
 public interface IsotropicSquareIntModelAsymmetricSection extends IntModel2D, IsotropicSquareModelAsymmetricSection, IsotropicHypercubicIntModelAsymmetricSection {
 	
 	@Override
-	default IntModel2D wholeGrid() {
+	default IntModel2D wholeIsotropicModel() {
 		return new IsotropicSquareIntModel(this);
 	}
 }

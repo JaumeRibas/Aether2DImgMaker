@@ -24,7 +24,8 @@ public class IsotropicBooleanModel1D extends IsotropicModel1D<IsotropicBooleanMo
 
 	@Override
 	public boolean getFromPosition(int x) throws Exception {
-		if (x < 0) x = -x;
+		int centerX = asymmetricSection.getMinX();
+		if (x < centerX) x = centerX + centerX - x;
 		return asymmetricSection.getFromPosition(x);
 	}
 

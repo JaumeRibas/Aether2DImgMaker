@@ -20,9 +20,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model5d.IsotropicHypercubicBooleanArrayModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D;
 
-public class IntAetherTopplingAlternationCompliance5D extends IsotropicHypercubicBooleanArrayModelAsymmetricSection5D {
+public class IntAetherTopplingAlternationCompliance5D extends CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection5D {
 
 	public static final int MAX_INITIAL_VALUE = Integer.MAX_VALUE;
 	public static final int MIN_INITIAL_VALUE = -477218589;
@@ -11923,7 +11923,7 @@ public class IntAetherTopplingAlternationCompliance5D extends IsotropicHypercubi
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxV;
 	}
 
@@ -11967,7 +11967,7 @@ public class IntAetherTopplingAlternationCompliance5D extends IsotropicHypercubi
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/5D/" + initialValue + "/toppling_alternation_compliance";
 	}
 

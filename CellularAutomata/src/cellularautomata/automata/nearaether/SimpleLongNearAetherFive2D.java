@@ -23,7 +23,7 @@ import java.util.List;
 
 import cellularautomata.Direction;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model2d.IsotropicSquareLongModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareLongModelAsymmetricSection;
 
 /**
  * Implementation of a cellular automaton very similar to <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> which produces patterns very similar to those produced by Aether.
@@ -31,7 +31,7 @@ import cellularautomata.model2d.IsotropicSquareLongModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class SimpleLongNearAetherFive2D implements IsotropicSquareLongModelAsymmetricSection {	
+public class SimpleLongNearAetherFive2D implements CenteredIsotropicSquareLongModelAsymmetricSection {	
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -6148914691236517205L;
@@ -218,7 +218,7 @@ public class SimpleLongNearAetherFive2D implements IsotropicSquareLongModelAsymm
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -249,7 +249,7 @@ public class SimpleLongNearAetherFive2D implements IsotropicSquareLongModelAsymm
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + initialValue;
 	}
 

@@ -26,9 +26,9 @@ import org.apache.commons.math3.fraction.BigFraction;
 import cellularautomata.Direction;
 import cellularautomata.Utils;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model2d.IsotropicSquareBooleanModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareBooleanModelAsymmetricSection;
 
-public class SimpleAetherInfinityTopplingAlternationCompliance2D implements IsotropicSquareBooleanModelAsymmetricSection {
+public class SimpleAetherInfinityTopplingAlternationCompliance2D implements CenteredIsotropicSquareBooleanModelAsymmetricSection {
 	
 	/** 2D array representing the grid **/
 	private BigFraction[][] grid;
@@ -225,7 +225,7 @@ public class SimpleAetherInfinityTopplingAlternationCompliance2D implements Isot
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -252,7 +252,7 @@ public class SimpleAetherInfinityTopplingAlternationCompliance2D implements Isot
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/2D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

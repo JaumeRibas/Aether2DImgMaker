@@ -26,9 +26,9 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Direction;
 import cellularautomata.automata.Neighbor;
-import cellularautomata.model1d.IsotropicBooleanModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicBooleanModelAsymmetricSection1D;
 
-public class SimpleAetherInfinityTopplingAlternationCompliance1D implements IsotropicBooleanModelAsymmetricSection1D {
+public class SimpleAetherInfinityTopplingAlternationCompliance1D implements CenteredIsotropicBooleanModelAsymmetricSection1D {
 	
 	/** A 1D array representing the grid */
 	private BigFraction[] grid;
@@ -186,7 +186,7 @@ public class SimpleAetherInfinityTopplingAlternationCompliance1D implements Isot
 	}
 	
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		int arrayMaxX = grid.length - 1 - originIndex;
 		int valuesMaxX;
 		if (boundsReached) {
@@ -208,7 +208,7 @@ public class SimpleAetherInfinityTopplingAlternationCompliance1D implements Isot
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/1D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

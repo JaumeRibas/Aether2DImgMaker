@@ -63,7 +63,7 @@ public interface NumericModel3D<Number_Type extends FieldElement<Number_Type> & 
 			for (; y <= maxY && maxValue == null; y++) {
 				int minZ = getMinZ(x, y);
 				int maxZ = getMaxZ(x, y);
-				boolean isPositionEven = (minZ+x+y)%2 == 0;
+				boolean isPositionEven = (minZ+x+y)%2 == 0;//it's ok if it overflows
 				if (isPositionEven != isEven) {
 					minZ++;
 				}

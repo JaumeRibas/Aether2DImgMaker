@@ -23,7 +23,7 @@ import java.util.Arrays;
 import cellularautomata.Constants;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareNumericArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareNumericArrayModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -32,7 +32,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSection<BigInt> {
+public class BigIntAether2D extends CenteredIsotropicSquareNumericArrayModelAsymmetricSection<BigInt> {
 	
 	private static final BigInt two = BigInt.valueOf(2);
 	private static final BigInt three = BigInt.valueOf(3);
@@ -44,7 +44,7 @@ public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSe
 	private int maxX;
 	private Boolean changed = null;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 	
@@ -103,7 +103,6 @@ public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSe
 	public Boolean nextStep() {
 		BigInt[][] newGrid = new BigInt[maxX + 3][];
 		boolean changed = false;
-		BigInt currentValue, greaterXNeighborValue;
 		BigInt[] smallerXSlice = null, currentXSlice = grid[0], greaterXSlice = grid[1];
 		BigInt[] newSmallerXSlice = null, newCurrentXSlice = new BigInt[1], newGreaterXSlice = new BigInt[2];// build new grid progressively to save memory
 		Arrays.fill(newCurrentXSlice, BigInt.ZERO);
@@ -111,8 +110,8 @@ public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSe
 		newGrid[0] = newCurrentXSlice;
 		newGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		BigInt currentValue = currentXSlice[0];
+		BigInt greaterXNeighborValue = greaterXSlice[0];
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigInt toShare = currentValue.subtract(greaterXNeighborValue);
 			BigInt[] shareAndRemainder = toShare.divideAndRemainder(five);
@@ -1282,7 +1281,7 @@ public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSe
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1306,7 +1305,7 @@ public class BigIntAether2D extends IsotropicSquareNumericArrayModelAsymmetricSe
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/2D/" + folderName;
 	}
 	

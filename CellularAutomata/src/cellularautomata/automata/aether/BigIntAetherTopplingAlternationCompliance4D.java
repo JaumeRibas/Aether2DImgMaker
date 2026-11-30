@@ -21,10 +21,10 @@ import java.io.IOException;
 import cellularautomata.Constants;
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model4d.IsotropicHypercubicBooleanArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D;
 import cellularautomata.numbers.BigInt;
 
-public class BigIntAetherTopplingAlternationCompliance4D extends IsotropicHypercubicBooleanArrayModelAsymmetricSection4D {
+public class BigIntAetherTopplingAlternationCompliance4D extends CenteredIsotropicHypercubicBooleanArrayModelAsymmetricSection4D {
 	
 	private static final BigInt two = BigInt.valueOf(2);
 	private static final BigInt three = BigInt.valueOf(3);
@@ -42,7 +42,7 @@ public class BigIntAetherTopplingAlternationCompliance4D extends IsotropicHyperc
 	private int maxW;
 	private Boolean changed = null;
 	/**
-	 * Used in {@link #getWholeGridSubfolderPath()}.
+	 * Used in {@link #getWholeIsotropicModelSubfolderPath()}.
 	 */
 	private final String folderName;
 
@@ -4625,7 +4625,7 @@ public class BigIntAetherTopplingAlternationCompliance4D extends IsotropicHyperc
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxW;
 	}
 
@@ -4670,7 +4670,7 @@ public class BigIntAetherTopplingAlternationCompliance4D extends IsotropicHyperc
 	}	
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + folderName + "/toppling_alternation_compliance";
 	}
 

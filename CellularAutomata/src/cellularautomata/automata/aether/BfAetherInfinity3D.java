@@ -22,7 +22,7 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model3d.IsotropicCubicNumericArrayModelAsymmetricSection;
+import cellularautomata.model3d.CenteredIsotropicCubicNumericArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 3D with a single source initial configuration of infinity. 
@@ -30,7 +30,7 @@ import cellularautomata.model3d.IsotropicCubicNumericArrayModelAsymmetricSection
  * @author Jaume
  *
  */
-public class BfAetherInfinity3D extends IsotropicCubicNumericArrayModelAsymmetricSection<BigFraction> {
+public class BfAetherInfinity3D extends CenteredIsotropicCubicNumericArrayModelAsymmetricSection<BigFraction> {
 	
 	private long step;
 	private final boolean isPositive;
@@ -1728,7 +1728,7 @@ public class BfAetherInfinity3D extends IsotropicCubicNumericArrayModelAsymmetri
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return (int) step;
 	}
 	
@@ -1743,7 +1743,7 @@ public class BfAetherInfinity3D extends IsotropicCubicNumericArrayModelAsymmetri
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/3D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

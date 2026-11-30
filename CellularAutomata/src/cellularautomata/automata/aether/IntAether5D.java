@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model5d.IsotropicHypercubicIntArrayModelAsymmetricSection5D;
+import cellularautomata.model5d.CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 5D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model5d.IsotropicHypercubicIntArrayModelAsymmetricSectio
  * @author Jaume
  *
  */
-public class IntAether5D extends IsotropicHypercubicIntArrayModelAsymmetricSection5D {
+public class IntAether5D extends CenteredIsotropicHypercubicIntArrayModelAsymmetricSection5D {
 
 	public static final int MAX_INITIAL_VALUE = Integer.MAX_VALUE;
 	public static final int MIN_INITIAL_VALUE = -477218589;
@@ -10570,7 +10570,7 @@ public class IntAether5D extends IsotropicHypercubicIntArrayModelAsymmetricSecti
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxV;
 	}
 
@@ -10612,7 +10612,7 @@ public class IntAether5D extends IsotropicHypercubicIntArrayModelAsymmetricSecti
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/5D/" + initialValue;
 	}
 

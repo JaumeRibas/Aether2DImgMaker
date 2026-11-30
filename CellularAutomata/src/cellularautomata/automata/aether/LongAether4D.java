@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model4d.IsotropicHypercubicLongArrayModelAsymmetricSection4D;
+import cellularautomata.model4d.CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 4D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model4d.IsotropicHypercubicLongArrayModelAsymmetricSecti
  * @author Jaume
  *
  */
-public class LongAether4D extends IsotropicHypercubicLongArrayModelAsymmetricSection4D {
+public class LongAether4D extends CenteredIsotropicHypercubicLongArrayModelAsymmetricSection4D {
 
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -2635249153387078803L;
@@ -4132,7 +4132,7 @@ public class LongAether4D extends IsotropicHypercubicLongArrayModelAsymmetricSec
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxW;
 	}
 
@@ -4174,7 +4174,7 @@ public class LongAether4D extends IsotropicHypercubicLongArrayModelAsymmetricSec
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/4D/" + initialValue;
 	}
 

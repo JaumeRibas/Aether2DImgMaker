@@ -21,7 +21,7 @@ import java.io.IOException;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model1d.IsotropicLongArrayModelAsymmetricSection1D;
+import cellularautomata.model1d.CenteredIsotropicLongArrayModelAsymmetricSection1D;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 1D with a single source initial configuration
@@ -29,7 +29,7 @@ import cellularautomata.model1d.IsotropicLongArrayModelAsymmetricSection1D;
  * @author Jaume
  *
  */
-public class LongAether1D extends IsotropicLongArrayModelAsymmetricSection1D {
+public class LongAether1D extends CenteredIsotropicLongArrayModelAsymmetricSection1D {
 	
 	public static final long MAX_INITIAL_VALUE = Long.MAX_VALUE;
 	public static final long MIN_INITIAL_VALUE = -9223372036854775807L;
@@ -89,10 +89,9 @@ public class LongAether1D extends IsotropicLongArrayModelAsymmetricSection1D {
 	public Boolean nextStep() {
 		long[] newGrid = new long[maxX + 3];
 		boolean changed = false;
-		long currentValue, greaterXNeighborValue, smallerXNeighborValue;
 		//x = 0
-		currentValue = grid[0];
-		greaterXNeighborValue = grid[1];
+		long currentValue = grid[0];
+		long greaterXNeighborValue = grid[1];
 		if (greaterXNeighborValue < currentValue) {
 			long toShare = currentValue - greaterXNeighborValue;
 			long share = toShare/3;
@@ -108,7 +107,7 @@ public class LongAether1D extends IsotropicLongArrayModelAsymmetricSection1D {
 		}
 		//x = 1
 		//reuse values obtained previously
-		smallerXNeighborValue = currentValue;
+		long smallerXNeighborValue = currentValue;
 		currentValue = greaterXNeighborValue;
 		greaterXNeighborValue = grid[2];
 		if (smallerXNeighborValue < currentValue) {
@@ -287,7 +286,7 @@ public class LongAether1D extends IsotropicLongArrayModelAsymmetricSection1D {
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -311,7 +310,7 @@ public class LongAether1D extends IsotropicLongArrayModelAsymmetricSection1D {
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/1D/" + initialValue;
 	}
 

@@ -25,8 +25,7 @@ import cellularautomata.model.ObjectModel;
 public interface ObjectModel1D<Object_Type> extends Model1D, ObjectModel<Object_Type> {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region. 
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region. 
 	 * To get these bounds use the {@link #getMaxX()} and {@link #getMinX()} methods.</p>
 	 * 
 	 * @param x the position on the x-axis

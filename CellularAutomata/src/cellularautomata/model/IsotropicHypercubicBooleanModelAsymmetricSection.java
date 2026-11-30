@@ -19,7 +19,7 @@ package cellularautomata.model;
 public interface IsotropicHypercubicBooleanModelAsymmetricSection extends BooleanModel, IsotropicHypercubicModelAsymmetricSection {
 	
 	@Override
-	default BooleanModel wholeGrid() {
+	default BooleanModel wholeIsotropicModel() {
 		return new IsotropicHypercubicBooleanModel<IsotropicHypercubicBooleanModelAsymmetricSection>(this);
 	}
 	

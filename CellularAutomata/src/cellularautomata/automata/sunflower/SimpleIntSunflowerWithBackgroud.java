@@ -25,7 +25,7 @@ import java.util.function.IntConsumer;
 import cellularautomata.arrays.HypercubicIntArray;
 import cellularautomata.Utils;
 import cellularautomata.Coordinates;
-import cellularautomata.model.IsotropicHypercubicIntModelAsymmetricSection;
+import cellularautomata.model.CenteredIsotropicHypercubicIntModelAsymmetricSection;
 
 /**
  * Simplified implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Sunflower-Cellular-Automaton-Definition">Sunflower</a> cellular automaton, with a single source initial configuration, for review and testing purposes
@@ -33,7 +33,7 @@ import cellularautomata.model.IsotropicHypercubicIntModelAsymmetricSection;
  * @author Jaume
  *
  */
-public class SimpleIntSunflowerWithBackgroud implements IsotropicHypercubicIntModelAsymmetricSection {
+public class SimpleIntSunflowerWithBackgroud implements CenteredIsotropicHypercubicIntModelAsymmetricSection {
 
 	private int gridDimension;
 	private long step;
@@ -241,7 +241,7 @@ public class SimpleIntSunflowerWithBackgroud implements IsotropicHypercubicIntMo
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/" + gridDimension + "D/" + initialValue + "/" + backgroundValue;
 	}
 
@@ -256,7 +256,7 @@ public class SimpleIntSunflowerWithBackgroud implements IsotropicHypercubicIntMo
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.getSide() - 1 - originIndex;
 	}
 	

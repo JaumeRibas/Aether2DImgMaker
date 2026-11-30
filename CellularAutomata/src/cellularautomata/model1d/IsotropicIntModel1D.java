@@ -24,7 +24,8 @@ public class IsotropicIntModel1D extends IsotropicModel1D<IsotropicIntModelAsymm
 
 	@Override
 	public int getFromPosition(int x) throws Exception {
-		if (x < 0) x = -x;
+		int centerX = asymmetricSection.getMinX();
+		if (x < centerX) x = centerX + centerX - x;
 		return asymmetricSection.getFromPosition(x);
 	}
 

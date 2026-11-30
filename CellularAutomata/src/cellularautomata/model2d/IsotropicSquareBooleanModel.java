@@ -23,16 +23,21 @@ public class IsotropicSquareBooleanModel extends IsotropicSquareModel<IsotropicS
 	}
 
 	@Override
-	public boolean getFromPosition(int x, int y) throws Exception {	
+	public boolean getFromPosition(int x, int y) throws Exception {
+		int centerX = asymmetricSection.getMinX();
+		int centerY = asymmetricSection.getMinY();
+		x -= centerX;
+		y -= centerY;
 		if (x < 0) x = -x;
 		if (y < 0) y = -y;
-		boolean value;
 		if (y > x) {
-			value = asymmetricSection.getFromPosition(y, x);
-		} else {
-			value = asymmetricSection.getFromPosition(x, y);
+			int swp = x;
+			x = y;
+			y = swp;
 		}
-		return value;
+		x += centerX;
+		y += centerY;
+		return asymmetricSection.getFromPosition(x, y);
 	}
 
 }

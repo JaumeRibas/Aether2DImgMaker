@@ -25,7 +25,7 @@ import java.util.function.IntConsumer;
 import cellularautomata.arrays.HypercubicIntArray;
 import cellularautomata.Utils;
 import cellularautomata.Coordinates;
-import cellularautomata.model.IsotropicHypercubicIntModelAsymmetricSection;
+import cellularautomata.model.CenteredIsotropicHypercubicIntModelAsymmetricSection;
 import cellularautomata.numbers.BigInt;
 
 /**
@@ -34,7 +34,7 @@ import cellularautomata.numbers.BigInt;
  * @author Jaume
  *
  */
-public class SimpleIntAether implements IsotropicHypercubicIntModelAsymmetricSection {//TODO fix 1D error
+public class SimpleIntAether implements CenteredIsotropicHypercubicIntModelAsymmetricSection {//TODO fix 1D error
 
 	private final int gridDimension;
 	private long step;
@@ -247,7 +247,7 @@ public class SimpleIntAether implements IsotropicHypercubicIntModelAsymmetricSec
 	}
 
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		return getName() + "/" + gridDimension + "D/" + initialValue;
 	}
 
@@ -262,7 +262,7 @@ public class SimpleIntAether implements IsotropicHypercubicIntModelAsymmetricSec
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return grid.getSide() - 1 - originIndex;
 	}
 	

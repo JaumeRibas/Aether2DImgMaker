@@ -26,8 +26,7 @@ import cellularautomata.model3d.BooleanModel3D;
 public interface BooleanModel4D extends Model4D, BooleanModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param w the position on the w-axis 
 	 * @param x the position on the x-axis

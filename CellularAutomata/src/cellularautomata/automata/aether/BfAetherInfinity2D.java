@@ -24,7 +24,7 @@ import org.apache.commons.math3.fraction.BigFraction;
 
 import cellularautomata.Utils;
 import cellularautomata.model.SerializableModelData;
-import cellularautomata.model2d.IsotropicSquareNumericArrayModelAsymmetricSection;
+import cellularautomata.model2d.CenteredIsotropicSquareNumericArrayModelAsymmetricSection;
 
 /**
  * Implementation of the <a href="https://github.com/JaumeRibas/Aether2DImgMaker/wiki/Aether-Cellular-Automaton-Definition">Aether</a> cellular automaton in 2D with a single source initial configuration of infinity
@@ -32,7 +32,7 @@ import cellularautomata.model2d.IsotropicSquareNumericArrayModelAsymmetricSectio
  * @author Jaume
  *
  */
-public class BfAetherInfinity2D extends IsotropicSquareNumericArrayModelAsymmetricSection<BigFraction> {
+public class BfAetherInfinity2D extends CenteredIsotropicSquareNumericArrayModelAsymmetricSection<BigFraction> {
 
 	private final boolean isPositive;
 	private long step;	
@@ -77,7 +77,6 @@ public class BfAetherInfinity2D extends IsotropicSquareNumericArrayModelAsymmetr
 	@Override
 	public Boolean nextStep() {
 		BigFraction[][] newGrid = new BigFraction[maxX + 3][];
-		BigFraction currentValue, greaterXNeighborValue;
 		BigFraction[] smallerXSlice = null, currentXSlice = grid[0], greaterXSlice = grid[1];
 		BigFraction[] newSmallerXSlice = null, newCurrentXSlice = new BigFraction[1], newGreaterXSlice = new BigFraction[2];// build new grid progressively to save memory
 		Arrays.fill(newCurrentXSlice, BigFraction.ZERO);
@@ -85,8 +84,8 @@ public class BfAetherInfinity2D extends IsotropicSquareNumericArrayModelAsymmetr
 		newGrid[0] = newCurrentXSlice;
 		newGrid[1] = newGreaterXSlice;
 		// x = 0, y = 0
-		currentValue = currentXSlice[0];
-		greaterXNeighborValue = greaterXSlice[0];
+		BigFraction currentValue = currentXSlice[0];
+		BigFraction greaterXNeighborValue = greaterXSlice[0];
 		if (greaterXNeighborValue.compareTo(currentValue) < 0) {
 			BigFraction toShare = currentValue.subtract(greaterXNeighborValue);
 			BigFraction share = toShare.divide(5);
@@ -996,7 +995,7 @@ public class BfAetherInfinity2D extends IsotropicSquareNumericArrayModelAsymmetr
 	}
 
 	@Override
-	public int getSize() {
+	public int getMaxCoordinate() {
 		return maxX;
 	}
 	
@@ -1011,7 +1010,7 @@ public class BfAetherInfinity2D extends IsotropicSquareNumericArrayModelAsymmetr
 	}
 	
 	@Override
-	public String getWholeGridSubfolderPath() {
+	public String getWholeIsotropicModelSubfolderPath() {
 		String path = getName() + "/2D/";
 		if (!isPositive) path += "-";
 		path += "infinity";

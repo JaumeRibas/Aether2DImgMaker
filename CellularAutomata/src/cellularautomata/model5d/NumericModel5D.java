@@ -80,7 +80,7 @@ public interface NumericModel5D<Number_Type extends FieldElement<Number_Type> & 
 					for (; y <= maxY && maxValue == null; y++) {
 						minZ = getMinZ(v, w, x, y);
 						maxZ = getMaxZ(v, w, x, y);
-						boolean isPositionEven = (minZ+v+w+x+y)%2 == 0;
+						boolean isPositionEven = (minZ+v+w+x+y)%2 == 0;//it's ok if it overflows
 						if (isPositionEven != isEven) {
 							minZ++;
 						}

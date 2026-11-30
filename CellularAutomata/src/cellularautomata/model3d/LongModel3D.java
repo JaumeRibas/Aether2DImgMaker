@@ -27,8 +27,7 @@ import cellularautomata.numbers.BigInt;
 public interface LongModel3D extends Model3D, LongModel {
 	
 	/**
-	 * <p>Returns the value at a given position.</p>
-	 * <p>It is not defined to call this method passing coordinates outside the bounds of the region.</p>
+	 * <p>Returns the value at a given position. It is not defined to call this method passing coordinates outside the bounds of the region.</p>
 	 * 
 	 * @param x the position on the x-axis
 	 * @param y the position on the y-axis
@@ -45,14 +44,14 @@ public interface LongModel3D extends Model3D, LongModel {
 
 	@Override
 	default long[] getMinAndMax() throws Exception {
-		int maxX = getMaxX(), minX = getMinX(), maxY, minY, maxZ, minZ;
 		long maxValue = Long.MIN_VALUE, minValue = Long.MAX_VALUE;
+		int maxX = getMaxX(), minX = getMinX();
 		for (int x = minX; x <= maxX; x++) {
-			minY = getMinYAtX(x);
-			maxY = getMaxYAtX(x);
+			int minY = getMinYAtX(x);
+			int maxY = getMaxYAtX(x);
 			for (int y = minY; y <= maxY; y++) {
-				minZ = getMinZ(x, y);
-				maxZ = getMaxZ(x, y);
+				int minZ = getMinZ(x, y);
+				int maxZ = getMaxZ(x, y);
 				for (int z = minZ; z <= maxZ; z++) {
 					long value = getFromPosition(x, y, z);
 					if (value > maxValue)
@@ -76,7 +75,7 @@ public interface LongModel3D extends Model3D, LongModel {
 			for (int y = minY; y <= maxY; y++) {
 				minZ = getMinZ(x, y);
 				maxZ = getMaxZ(x, y);
-				boolean isPositionEven = (minZ+x+y)%2 == 0;
+				boolean isPositionEven = (minZ+x+y)%2 == 0;//it's ok if it overflows
 				if (isPositionEven != isEven) {
 					minZ++;
 				}

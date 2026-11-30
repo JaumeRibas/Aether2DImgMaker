@@ -22,7 +22,7 @@ public interface IsotropicHypercubicNumericModelAsymmetricSection4D<Number_Type 
 	extends NumericModel4D<Number_Type>, IsotropicHypercubicObjectModelAsymmetricSection4D<Number_Type> {
 
 	@Override
-	default NumericModel4D<Number_Type> wholeGrid() {
+	default NumericModel4D<Number_Type> wholeIsotropicModel() {
 		return new IsotropicHypercubicNumericModel4D<Number_Type>(this);
 	}
 }

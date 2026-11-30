@@ -232,8 +232,8 @@ public interface MultidimensionalArray {
 	}
 	
 	/**
-	 * <p>Returns the array's size on the passed axis at the passed indexes.</p>
-	 * <p>Only the indexes on the axes smaller than the passed axis are used.</p>
+	 * <p>Returns the array's size on the passed axis at the passed indexes. Only the indexes on the axes smaller than the passed axis are used.</p>
+	 * 
 	 * <p>It is not defined to pass indexes outside the bounds of the array.</p>
 	 * 
 	 * @param axis the axis on which the size is requested.
