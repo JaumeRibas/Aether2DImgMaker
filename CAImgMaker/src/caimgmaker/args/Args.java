@@ -49,6 +49,10 @@ public class Args {
 	public static final String COORDIANTE_FILTERS = "-coordinate-filters";
 	@Parameter(names = { COORDIANTE_FILTERS, "-coord-filters" }, validateWith = CoordinateFiltersValidatorAndConverter.class, converter = CoordinateFiltersValidatorAndConverter.class, descriptionKey = "coordinate-filters-description")
     public CoordinateFilters coordinateFilters = null;
+	
+	public static final String CROSS_SECTION_COORDINATE = "-cross-section-coordinate";
+	@Parameter(names = { CROSS_SECTION_COORDINATE, "-cross-section-coord", "-x-section-coordinate", "-x-section-coord" }, descriptionKey = "cross-section-coordinate-description")
+	public Integer crossSectionCoordinate;
 
 	public static final String DEBUG = "-debug";
 	@Parameter(names = DEBUG, hidden = true)
@@ -108,15 +112,15 @@ public class Args {
 	
 	public static final String SCAN1_START = "-scan1-start";
 	@Parameter(names = SCAN1_START, descriptionKey = "scan1-start-description")
-    public Integer xScanInitialIndex = null;
+    public Integer scan1InitialCoordinate = null;
     
 	public static final String SCAN2_START = "-scan2-start";
 	@Parameter(names = SCAN2_START, descriptionKey = "scan2-start-description")
-    public Integer yScanInitialIndex = null;
+    public Integer scan2InitialCoordinate = null;
     
 	public static final String SCAN3_START = "-scan3-start";
 	@Parameter(names = SCAN3_START, descriptionKey = "scan3-start-description")
-    public Integer zScanInitialIndex = null;
+    public Integer scan3InitialCoordinate = null;
 
 	public static final String SPLIT_BY_COORDINATE_PARITY = "-split-by-coordinate-parity";
 	@Parameter(names = { SPLIT_BY_COORDINATE_PARITY, "-split-by-coord-parity", "-sbcp" }, descriptionKey = "split-by-coord-parity-description")

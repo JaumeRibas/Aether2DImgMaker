@@ -298,59 +298,60 @@ public class AetherImgMaker {
 				break;
 			case 3:
 				Model3D model3d = model instanceof Model3D ? (Model3D) model : new ModelAs3D<Model>(model);
-				if (args.xScanInitialIndex == null) {
-					args.xScanInitialIndex = model3d.getMaxX();
+				if (args.scan1InitialCoordinate == null) {
+					args.scan1InitialCoordinate = model3d.getMaxX();
 				}
-				if (args.yScanInitialIndex == null) {
-					args.yScanInitialIndex = model3d.getMaxY();
+				if (args.scan2InitialCoordinate == null) {
+					args.scan2InitialCoordinate = model3d.getMaxY();
 				}
 				int maxZ = model3d.getMaxZ();
 				int minZ = model3d.getMinZ();
-				if (args.zScanInitialIndex == null) {
-					args.zScanInitialIndex = maxZ;
+				if (args.scan3InitialCoordinate == null) {
+					args.scan3InitialCoordinate = maxZ;
 				}				
-				int crossSectionZ;
-				if (model instanceof IsotropicHypercubicModelAsymmetricSection) {
-					crossSectionZ = minZ; 
-				} else {
-					crossSectionZ = minZ + (maxZ - minZ + 1)/2;
+				if (args.crossSectionCoordinate == null) {
+					if (model instanceof IsotropicHypercubicModelAsymmetricSection) {
+						args.crossSectionCoordinate = minZ; 
+					} else {
+						args.crossSectionCoordinate = minZ + (maxZ - minZ + 1)/2;
+					}
 				}
-				int[] scanCoords = new int[] { args.xScanInitialIndex, args.yScanInitialIndex, args.zScanInitialIndex};
+				int[] scanInitialCoords = new int[] { args.scan1InitialCoordinate, args.scan2InitialCoordinate, args.scan3InitialCoordinate};
 				if (model instanceof BooleanModel3D) {
 					BooleanModel3D castedModel = (BooleanModel3D)model;
 					if (splitByCoordinateParity) {
-						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
+						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
 					} else {
-						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
+						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
 					}
 				} else if (model instanceof IntModel3D) {
 					IntModel3D castedModel = (IntModel3D)model;
 					if (splitByCoordinateParity) {
-						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
+						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
 					} else {
-						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
+						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
 					}
 				} else if (model instanceof LongModel3D) {
 					LongModel3D castedModel = (LongModel3D)model;
 					if (splitByCoordinateParity) {
-						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
+						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
 					} else {
-						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
+						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
 					}
 				} else if (model instanceof NumericModel3D) {
 					@SuppressWarnings("unchecked")
 					NumericModel3D<BigInt> castedModel = (NumericModel3D<BigInt>)model;
 					if (splitByCoordinateParity) {
-						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
+						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
 					} else {
-						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
+						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
 					}
 				} else if (model instanceof IntModel) {
 					IntModel3D castedModel = new IntModelAs3D((IntModel)model);
 					if (splitByCoordinateParity) {
-						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
+						imgMaker.createScanningAndZCrossSectionEvenOddImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap, omitEven, omitOdd);
 					} else {
-						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanCoords, crossSectionZ, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
+						imgMaker.createScanningAndZCrossSectionImages(castedModel, scanInitialCoords, args.crossSectionCoordinate, colorMapper, args.minimumImageSize.width, args.minimumImageSize.height, imagesPath, imagesName, backupsPath, args.steapLeap);
 					}
 				} else {
 					System.out.printf(messages.getString("unsupported-model-section-format"), model.getClass().getName());
